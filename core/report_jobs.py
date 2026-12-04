@@ -97,10 +97,20 @@ def send_quarterly(fy, quarter, force=False):
         (data["filename"] + ".pdf", make_pdf(data, tables)),
         (data["filename"] + ".docx", make_docx(data, tables)),
     ]
+    try:
+        from .maaif_report import build as maaif_build, excel as maaif_excel
+        mdata, mtables = maaif_build(fy, quarter)
+        files += [
+            (mdata["filename"] + ".docx", make_docx(mdata, mtables)),
+            (mdata["filename"] + ".xlsx", maaif_excel(mdata, mtables)),
+        ]
+    except Exception as exc:  # the standard report still goes out
+        _log("maaif-build-%d-%d" % (fy, quarter), "quarterly", "MAAIF format", False, str(exc))
     s = data["summary"]
     body = (
         "Dear District Production Officer,\n\nAttached is the consolidated quarterly report for %s "
-        "covering all sectors (PDF and Word).\n\nApproved activities: %s\nPeople reached: %s\n\n"
+        "covering all sectors (PDF and Word), and the same quarter in the MAAIF reporting format (Word and Excel) "
+        "with sector appendices.\n\nApproved activities: %s\nPeople reached: %s\n\n"
         "Sector quarterly reports follow in separate e-mails.\n" % (period["label"], s["activities"], s["reached"])
     )
     ok, note = _mail("Consolidated quarterly report: %s" % period["label"], body, files)
