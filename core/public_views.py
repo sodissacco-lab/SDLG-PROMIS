@@ -47,5 +47,13 @@ def home(request):
             "phone": os.environ.get("PUBLIC_CONTACT_PHONE", ""),
             "email": os.environ.get("PUBLIC_CONTACT_EMAIL", ""),
         })
-    except Exception:  # never let the front page take the site down
-        return redirect("login")
+    def home(request):
+    if request.user.is_authenticated:
+        return personal_views.my_dashboard(request)
+
+    return render(request, "core/public_home.html", {
+        "stats": _stats(),
+        "year": date.today().year,
+        "phone": os.environ.get("PUBLIC_CONTACT_PHONE", ""),
+        "email": os.environ.get("PUBLIC_CONTACT_EMAIL", ""),
+    })
