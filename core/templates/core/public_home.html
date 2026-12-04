@@ -1,4 +1,3 @@
-
 {% load static %}
 <!doctype html>
 <html lang="en">
@@ -1338,14 +1337,6 @@
 
   <section class="hero" id="top" aria-labelledby="hero-title">
 
-    <!--
-      PHOTO PLACEHOLDER:
-      Replace core/images/soroti-hero.jpg with a verified Soroti photograph.
-      Recommended: landscape image, at least 1920 x 1100 pixels.
-      Suggested subject: local farmer in a productive maize or cassava field.
-      Obtain permission from the photographer and people pictured.
-    -->
-
     <img class="hero-photo"
          src="{% static 'core/images/soroti-hero.jpg' %}"
          alt=""
@@ -1389,7 +1380,7 @@
         </p>
 
         <a href="#sectors">
-          Discover our six sectors
+          Discover our five sectors
           <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -1437,7 +1428,7 @@
           </span>
         </a>
 
-        <a class="quick-card" href="#veterinary">
+        <a class="quick-card" href="#animal">
           <span class="quick-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
@@ -1448,7 +1439,7 @@
           </span>
 
           <span>
-            <strong>Veterinary</strong>
+            <strong>Animal production</strong>
             <small>Animal health and support</small>
           </span>
         </a>
@@ -1482,7 +1473,7 @@
         <span class="eyebrow">What we do</span>
 
         <h2 id="sectors-title">
-          Six sectors. One shared purpose.
+          Five sectors. One shared purpose.
         </h2>
 
         <p>
@@ -1494,13 +1485,12 @@
 
       <div class="sector-grid">
 
-        <!-- CROPS -->
+        <!-- CROP -->
 
         <article class="sector-card" id="crops">
           <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti crop photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/sector-crops.jpg' %}"
+                 src="{% static 'core/images/crop-sector.jpg' %}"
                  alt="Farmers working in a crop field in Soroti District"
                  loading="lazy"
                  onerror="this.style.display='none'">
@@ -1509,7 +1499,7 @@
           </div>
 
           <div class="sector-body">
-            <h3>Crops</h3>
+            <h3>Crop</h3>
 
             <p>
               Helping farmers improve crop production, manage
@@ -1533,9 +1523,8 @@
 
         <article class="sector-card" id="fisheries">
           <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti fisheries photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/sector-fisheries.jpg' %}"
+                 src="{% static 'core/images/fisheries-sector.jpg' %}"
                  alt="Local fishers working at a fishing landing site"
                  loading="lazy"
                  onerror="this.style.display='none'">
@@ -1564,14 +1553,13 @@
           </div>
         </article>
 
-        <!-- VETERINARY -->
+        <!-- ANIMAL -->
 
-        <article class="sector-card" id="veterinary">
+        <article class="sector-card" id="animal">
           <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti veterinary photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/sector-veterinary.jpg' %}"
-                 alt="Veterinary officer attending to livestock"
+                 src="{% static 'core/images/animal-sector.jpg' %}"
+                 alt="Animal production and livestock keeping in Soroti District"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1579,20 +1567,20 @@
           </div>
 
           <div class="sector-body">
-            <h3>Veterinary</h3>
+            <h3>Animal</h3>
 
             <p>
-              Protecting livestock health, supporting animal
-              production and promoting safe animal products.
+              Supporting livestock health, animal production and
+              safe animal products to strengthen household livelihoods.
             </p>
 
             <details class="sector-details">
-              <summary>Explore veterinary services</summary>
+              <summary>Explore animal services</summary>
 
               <ul>
                 <li>Animal disease reporting and surveillance</li>
-                <li>Vaccination campaigns</li>
-                <li>Livestock health and management advice</li>
+                <li>Vaccination and livestock health support</li>
+                <li>Livestock production and management advice</li>
                 <li>Inspection of meat and animal products</li>
               </ul>
             </details>
@@ -1603,9 +1591,8 @@
 
         <article class="sector-card" id="entomology">
           <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti beekeeping photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/sector-entomology.jpg' %}"
+                 src="{% static 'core/images/entomology-sector.jpg' %}"
                  alt="Beekeeping activity in a rural Ugandan community"
                  loading="lazy"
                  onerror="this.style.display='none'">
@@ -1638,9 +1625,8 @@
 
         <article class="sector-card" id="commercial">
           <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti market photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/sector-commercial.jpg' %}"
+                 src="{% static 'core/images/commercial-sector.jpg' %}"
                  alt="Farm produce being traded at a local market"
                  loading="lazy"
                  onerror="this.style.display='none'">
@@ -1664,41 +1650,6 @@
                 <li>Market information for producers</li>
                 <li>Advice on adding value to produce</li>
                 <li>Linking producers with buyers</li>
-              </ul>
-            </details>
-          </div>
-        </article>
-
-        <!-- PARISH DEVELOPMENT MODEL -->
-
-        <article class="sector-card" id="pdm">
-          <div class="sector-photo-wrap">
-            <!-- Replace with a verified Soroti PDM photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/images/sector-pdm.jpg' %}"
-                 alt="Community members participating in a parish development activity"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">06</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Parish Development Model</h3>
-
-            <p>
-              Supporting parish-level planning, household
-              enterprise development and sustainable incomes.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore PDM services</summary>
-
-              <ul>
-                <li>Mobilising households and groups</li>
-                <li>Supporting parish enterprises</li>
-                <li>Production and marketing training</li>
-                <li>Tracking progress across parishes</li>
               </ul>
             </details>
           </div>
@@ -1953,7 +1904,6 @@
 
         <article class="update-feature">
 
-          <!-- Replace with a verified department field photograph. -->
           <img class="update-photo"
                src="{% static 'core/images/department-fieldwork.jpg' %}"
                alt="Production officers engaging with local farmers"
