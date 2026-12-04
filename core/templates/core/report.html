@@ -60,6 +60,9 @@
   {% if can_pack %}
   <a class="btn" href="{% url 'pack_pdf' %}?{{ query }}">Sub-county pack (PDF)</a>
   <a class="btn alt" href="{% url 'pack_docx' %}?{{ query }}">Sub-county pack (Word)</a>
+  <a class="btn" href="{% url 'maaif_docx' %}?fy={{ f.fy }}&quarter={{ f.quarter }}">MAAIF quarterly (Word)</a>
+  <a class="btn alt" href="{% url 'maaif_pdf' %}?fy={{ f.fy }}&quarter={{ f.quarter }}">MAAIF quarterly (PDF)</a>
+  <a class="btn alt" href="{% url 'maaif_xlsx' %}?fy={{ f.fy }}&quarter={{ f.quarter }}">MAAIF quarterly (Excel)</a>
   {% endif %}
 </div>
 
