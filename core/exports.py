@@ -132,7 +132,7 @@ def make_docx(data, tables):
         p.paragraph_format.keep_together = True
     if annex:
         doc.add_page_break()
-        doc.add_heading("Annex: Registers and measured results", level=1)
+        doc.add_heading(data.get("annex_title", "Annex: Registers and measured results"), level=1)
         for t in annex:
             doc.add_heading(t["title"], level=2)
             docx_table(doc, t)
@@ -216,7 +216,7 @@ def make_pdf(data, tables):
     story.append(KeepTogether(sign))
     if annex:
         story.append(PageBreak())
-        story.append(Paragraph("<b>Annex: Registers and measured results</b>", styles["Heading2"]))
+        story.append(Paragraph("<b>%s</b>" % escape(data.get("annex_title", "Annex: Registers and measured results")), styles["Heading2"]))
         for t in annex:
             add_table(t)
     doc.build(story, canvasmaker=NumberedCanvas)
