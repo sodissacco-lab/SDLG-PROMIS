@@ -10,6 +10,15 @@
   <meta name="description"
         content="Official public information and agricultural production services from Soroti District Local Government.">
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soroti District Production Department">
+  <meta property="og:description"
+        content="Official public information and agricultural production services from Soroti District Local Government.">
+  <!-- For a WhatsApp/Facebook preview image, add an og:image tag with an ABSOLUTE URL, e.g.
+       <meta property="og:image" content="https://your-domain.example/static/core/letterhead_arms.png"> -->
+
+  <link rel="icon" href="{% static 'core/letterhead_arms.png' %}">
+
   <meta name="theme-color" content="#0b3c49">
   <meta name="color-scheme" content="light">
 
@@ -321,7 +330,7 @@
     .hero-content {
       width: min(1160px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 100px 0 125px;
+      padding: 100px 0 150px;
     }
 
     .hero-kicker {
@@ -377,8 +386,11 @@
       border-top: 1px solid rgba(255,255,255,.15);
     }
 
+    /* FIX: extra bottom padding so the quick-service cards
+       (which overlap the hero by 36px) no longer cover this text. */
     .hero-bottom-inner {
-      min-height: 78px;
+      min-height: 118px;
+      padding-bottom: 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -658,9 +670,10 @@
       font: 600 15px/1.5 var(--display);
     }
 
+    /* FIX: higher contrast (was .62) */
     .performance-note {
       margin: 22px 0 0;
-      color: rgba(255,255,255,.62);
+      color: rgba(255,255,255,.82);
       font-size: 12px;
     }
 
@@ -996,8 +1009,9 @@
 
     .footer-bottom {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 20px;
+      gap: 8px 20px;
       padding-top: 22px;
       border-top: 1px solid rgba(255,255,255,.14);
       font-size: 12px;
@@ -1088,7 +1102,7 @@
       }
 
       .hero-content {
-        padding: 85px 0 120px;
+        padding: 85px 0 140px;
       }
 
       .hero h1 {
@@ -1096,7 +1110,7 @@
       }
 
       .hero-bottom-inner {
-        min-height: 70px;
+        min-height: 110px;
       }
 
       .hero-bottom p {
@@ -1168,10 +1182,11 @@
 
       .hero-content {
         width: calc(100% - 32px);
+        padding-bottom: 175px;
       }
 
       .hero {
-        min-height: 640px;
+        min-height: 660px;
       }
 
       .hero::before {
@@ -1199,7 +1214,7 @@
         align-items: flex-start;
         flex-direction: column;
         justify-content: center;
-        padding: 14px 0;
+        padding: 14px 0 52px;
         gap: 5px;
       }
 
@@ -1337,6 +1352,15 @@
 
   <section class="hero" id="top" aria-labelledby="hero-title">
 
+    <!--
+      IMAGE NOTE: core/images/soroti-hero.jpg is currently an AI-generated
+      illustration, not a verified photograph of Soroti.
+      Replace it with a real Soroti photograph when one is available
+      (landscape, at least 1920 x 1100 px). Obtain permission from the
+      photographer and any people pictured. Keep the "Images are illustrative"
+      note in the footer until ALL images are real photographs.
+    -->
+
     <img class="hero-photo"
          src="{% static 'core/images/soroti-hero.jpg' %}"
          alt=""
@@ -1380,7 +1404,7 @@
         </p>
 
         <a href="#sectors">
-          Discover our five sectors
+          Discover our six sectors
           <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -1428,7 +1452,7 @@
           </span>
         </a>
 
-        <a class="quick-card" href="#animal">
+        <a class="quick-card" href="#veterinary">
           <span class="quick-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="1.8"
@@ -1439,7 +1463,7 @@
           </span>
 
           <span>
-            <strong>Animal production</strong>
+            <strong>Veterinary</strong>
             <small>Animal health and support</small>
           </span>
         </a>
@@ -1473,7 +1497,7 @@
         <span class="eyebrow">What we do</span>
 
         <h2 id="sectors-title">
-          Five sectors. One shared purpose.
+          Six sectors. One shared purpose.
         </h2>
 
         <p>
@@ -1485,13 +1509,14 @@
 
       <div class="sector-grid">
 
-        <!-- CROP -->
+        <!-- CROPS -->
 
         <article class="sector-card" id="crops">
           <div class="sector-photo-wrap">
+            <!-- Currently an AI illustration. Replace with a verified Soroti crop photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/crop-sector.jpg' %}"
-                 alt="Farmers working in a crop field in Soroti District"
+                 src="{% static 'core/images/sector-crops.jpg' %}"
+                 alt="Illustration: farmers working in a crop field"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1499,7 +1524,7 @@
           </div>
 
           <div class="sector-body">
-            <h3>Crop</h3>
+            <h3>Crops</h3>
 
             <p>
               Helping farmers improve crop production, manage
@@ -1523,9 +1548,10 @@
 
         <article class="sector-card" id="fisheries">
           <div class="sector-photo-wrap">
+            <!-- Currently an AI illustration. Replace with a verified Soroti fisheries photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/fisheries-sector.jpg' %}"
-                 alt="Local fishers working at a fishing landing site"
+                 src="{% static 'core/images/sector-fisheries.jpg' %}"
+                 alt="Illustration: fishers at work with a catch of tilapia"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1553,13 +1579,14 @@
           </div>
         </article>
 
-        <!-- ANIMAL -->
+        <!-- VETERINARY -->
 
-        <article class="sector-card" id="animal">
+        <article class="sector-card" id="veterinary">
           <div class="sector-photo-wrap">
+            <!-- Currently an AI illustration. Replace with a verified Soroti veterinary photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/animal-sector.jpg' %}"
-                 alt="Animal production and livestock keeping in Soroti District"
+                 src="{% static 'core/images/sector-veterinary.jpg' %}"
+                 alt="Illustration: cattle at a livestock kraal"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1567,20 +1594,20 @@
           </div>
 
           <div class="sector-body">
-            <h3>Animal</h3>
+            <h3>Veterinary</h3>
 
             <p>
-              Supporting livestock health, animal production and
-              safe animal products to strengthen household livelihoods.
+              Protecting livestock health, supporting animal
+              production and promoting safe animal products.
             </p>
 
             <details class="sector-details">
-              <summary>Explore animal services</summary>
+              <summary>Explore veterinary services</summary>
 
               <ul>
                 <li>Animal disease reporting and surveillance</li>
-                <li>Vaccination and livestock health support</li>
-                <li>Livestock production and management advice</li>
+                <li>Vaccination campaigns</li>
+                <li>Livestock health and management advice</li>
                 <li>Inspection of meat and animal products</li>
               </ul>
             </details>
@@ -1591,9 +1618,10 @@
 
         <article class="sector-card" id="entomology">
           <div class="sector-photo-wrap">
+            <!-- Currently an AI illustration. Replace with a verified Soroti beekeeping/entomology photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/entomology-sector.jpg' %}"
-                 alt="Beekeeping activity in a rural Ugandan community"
+                 src="{% static 'core/images/sector-entomology.jpg' %}"
+                 alt="Illustration: close inspection of insect pests on a crop leaf"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1625,9 +1653,10 @@
 
         <article class="sector-card" id="commercial">
           <div class="sector-photo-wrap">
+            <!-- Currently an AI illustration. Replace with a verified Soroti market photograph. -->
             <img class="sector-photo"
-                 src="{% static 'core/images/commercial-sector.jpg' %}"
-                 alt="Farm produce being traded at a local market"
+                 src="{% static 'core/images/sector-commercial.jpg' %}"
+                 alt="Illustration: an agricultural supplies shop with customers"
                  loading="lazy"
                  onerror="this.style.display='none'">
 
@@ -1650,6 +1679,41 @@
                 <li>Market information for producers</li>
                 <li>Advice on adding value to produce</li>
                 <li>Linking producers with buyers</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <!-- PARISH DEVELOPMENT MODEL -->
+
+        <article class="sector-card" id="pdm">
+          <div class="sector-photo-wrap">
+            <!-- No image supplied yet. Add core/images/sector-pdm.jpg (AI illustration or a verified Soroti PDM photograph). -->
+            <img class="sector-photo"
+                 src="{% static 'core/images/sector-pdm.jpg' %}"
+                 alt="Illustration: community members at a parish meeting"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+
+            <span class="sector-number">06</span>
+          </div>
+
+          <div class="sector-body">
+            <h3>Parish Development Model</h3>
+
+            <p>
+              Supporting parish-level planning, household
+              enterprise development and sustainable incomes.
+            </p>
+
+            <details class="sector-details">
+              <summary>Explore PDM services</summary>
+
+              <ul>
+                <li>Mobilising households and groups</li>
+                <li>Supporting parish enterprises</li>
+                <li>Production and marketing training</li>
+                <li>Tracking progress across parishes</li>
               </ul>
             </details>
           </div>
@@ -1867,7 +1931,7 @@
 
         <div class="contact-links">
           {% if phone %}
-          <a href="tel:{{ phone }}">Call the office ↗</a>
+          <a href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>
           {% endif %}
 
           {% if email %}
@@ -1904,9 +1968,11 @@
 
         <article class="update-feature">
 
+          <!-- No image supplied yet. Add core/images/department-fieldwork.jpg.
+               Use a REAL photograph of department staff when available. -->
           <img class="update-photo"
                src="{% static 'core/images/department-fieldwork.jpg' %}"
-               alt="Production officers engaging with local farmers"
+               alt="Illustration: production officers talking with farmers"
                loading="lazy"
                onerror="this.style.display='none'">
 
@@ -2014,7 +2080,9 @@
         <a href="#sectors">Our sectors</a>
         <a href="#services">Public services</a>
         <a href="#contact">Get help</a>
+        {% if stats %}
         <a href="#performance">Our performance</a>
+        {% endif %}
       </div>
 
       <div class="footer-column">
@@ -2023,7 +2091,7 @@
         <a href="#contact">District Production Office</a>
 
         {% if phone %}
-        <a href="tel:{{ phone }}">{{ phone }}</a>
+        <a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>
         {% endif %}
 
         {% if email %}
@@ -2042,9 +2110,12 @@
       </p>
 
       <p>Production Department</p>
+
+      <p>Images on this site are illustrative.</p>
     </div>
 
   </div>
+
 </footer>
 
 <script>
