@@ -8,6 +8,7 @@ from . import (
     pack_views,
     pdm_views,
     personal_views,
+    public_views,
     photo_views,
     reg_views,
     register_export,
@@ -22,7 +23,7 @@ from . import (
 from .reg_config import CONFIGS
 
 urlpatterns = [
-    path("", personal_views.my_dashboard, name="dashboard"),
+    path("", public_views.home, name="dashboard"),
     path("activity/new/", views.activity_new, name="activity_new"),
     path("activity/", views.activity_list, name="activity_list"),
     path("activity/<int:pk>/", views.activity_detail, name="activity_detail"),
