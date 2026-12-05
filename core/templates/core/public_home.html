@@ -14,6 +14,7 @@
   <meta property="og:title" content="Soroti District Production Department">
   <meta property="og:description"
         content="Official public information and agricultural production services from Soroti District Local Government.">
+  {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
   <!-- For a WhatsApp/Facebook preview image, add an og:image tag with an ABSOLUTE URL, e.g.
        <meta property="og:image" content="https://your-domain.example/static/core/letterhead_arms.png"> -->
 
@@ -1021,6 +1022,185 @@
       margin: 0;
     }
 
+
+    /* Alert banner (optional: pass `alert` in context) */
+
+    .alert-banner {
+      padding: 12px 20px;
+      color: #3d2a00;
+      background: var(--gold);
+      text-align: center;
+      font: 700 14px/1.5 var(--display);
+    }
+
+    /* Report a problem */
+
+    .report-section {
+      padding: 90px 0;
+      background: white;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .report-card {
+      padding: 26px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .report-card h3 {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font: 700 19px/1.4 var(--display);
+    }
+
+    .report-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button-whatsapp {
+      color: white;
+      background: #1c7c46;
+    }
+
+    .button-whatsapp:hover {
+      background: #166338;
+    }
+
+    /* Local officers (optional: pass `contacts` in context) */
+
+    .officers {
+      margin-top: 50px;
+    }
+
+    .officers h3 {
+      margin: 0 0 16px;
+      color: var(--teal);
+      font: 800 24px var(--display);
+    }
+
+    .officer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .officer-card {
+      padding: 18px 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .officer-card strong {
+      display: block;
+      color: var(--teal);
+      font: 700 15px/1.4 var(--display);
+    }
+
+    .officer-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .officer-card a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* FAQ */
+
+    .faq-section {
+      padding: 90px 0;
+    }
+
+    .faq-list {
+      max-width: 820px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      color: var(--teal);
+      font: 700 17px/1.45 var(--display);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: "+";
+      color: var(--green);
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .faq-list details[open] summary::after {
+      content: "−";
+    }
+
+    .faq-list p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Back to top */
+
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: none;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      color: var(--teal);
+      background: var(--gold);
+      border: 0;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .to-top.show {
+      display: grid;
+    }
+
     /* Responsive layout */
 
     @media (max-width: 1050px) {
@@ -1038,6 +1218,10 @@
       }
 
       .help-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .officer-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -1259,8 +1443,15 @@
         border-bottom: 0;
       }
 
-      .help-grid {
+      .help-grid,
+      .report-grid,
+      .officer-grid {
         grid-template-columns: 1fr;
+      }
+
+      .report-section,
+      .faq-section {
+        padding: 70px 0;
       }
 
       .help-contact {
@@ -1303,6 +1494,10 @@
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
+{% if alert %}
+<div class="alert-banner" role="status">{{ alert }}</div>
+{% endif %}
+
 <header class="site-header">
   <div class="container header-inner">
 
@@ -1336,6 +1531,8 @@
       {% endif %}
 
       <a href="#services">Public services</a>
+      <a href="#report">Report a problem</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
 
       <a class="nav-login" href="{% url 'login' %}">
@@ -1934,12 +2131,100 @@
           <a href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>
           {% endif %}
 
+          {% if whatsapp %}
+          <a href="https://wa.me/{{ whatsapp }}">WhatsApp the office ↗</a>
+          {% endif %}
+
           {% if email %}
           <a href="mailto:{{ email }}">Email the office ↗</a>
           {% endif %}
         </div>
 
       </div>
+
+    </div>
+  </section>
+
+  <!-- REPORT A PROBLEM + LOCAL OFFICERS -->
+
+  <section class="report-section" id="report" aria-labelledby="report-title">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Report a problem</span>
+
+        <h2 id="report-title">Something wrong? Tell us early.</h2>
+
+        <p>
+          Early reports help the department act before a problem
+          spreads. Contact the District Production Office or your
+          local extension officer.
+        </p>
+      </div>
+
+      <div class="report-grid">
+
+        <article class="report-card">
+          <h3>Sick or dying animals</h3>
+          <p>
+            Report unusual sickness or deaths in cattle, goats, pigs
+            or poultry. Keep sick animals apart from the rest of the
+            herd until an officer advises you.
+          </p>
+        </article>
+
+        <article class="report-card">
+          <h3>Crop pests and diseases</h3>
+          <p>
+            Tell us about pests or disease you do not recognise,
+            especially if they are spreading across your garden
+            or to your neighbours.
+          </p>
+        </article>
+
+        <article class="report-card">
+          <h3>Fishing concerns</h3>
+          <p>
+            Report illegal fishing, unsafe landing sites or problems
+            with licences and boat registration.
+          </p>
+        </article>
+
+      </div>
+
+      {% if phone or whatsapp %}
+      <div class="report-actions">
+        {% if phone %}
+        <a class="button button-dark" href="tel:{{ phone|cut:' ' }}">
+          Call the office
+        </a>
+        {% endif %}
+
+        {% if whatsapp %}
+        <a class="button button-whatsapp" href="https://wa.me/{{ whatsapp }}">
+          Message on WhatsApp
+        </a>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if contacts %}
+      <div class="officers">
+        <h3>Your local officers</h3>
+
+        <div class="officer-grid">
+          {% for c in contacts %}
+          <div class="officer-card">
+            <strong>{{ c.subcounty }}</strong>
+            <span>{{ c.name }}{% if c.role %} · {{ c.role }}{% endif %}</span>
+            {% if c.phone %}
+            <a href="tel:{{ c.phone|cut:' ' }}">{{ c.phone }}</a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
 
     </div>
   </section>
@@ -2013,6 +2298,79 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Common questions</span>
+
+        <h2 id="faq-title">Quick answers.</h2>
+      </div>
+
+      <div class="faq-list">
+
+        <details>
+          <summary>Who can use the department's services?</summary>
+          <p>
+            All farmers, fishers, livestock keepers, traders and
+            producer groups in Soroti District. Services are
+            provided through extension officers and the
+            District Production Office.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I ask for an extension visit?</summary>
+          <p>
+            Contact your local extension officer or the District
+            Production Office. Tell us what you grow, keep, catch
+            or sell, and where you are, so we can send the right officer.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I get a fishing licence or register a boat?</summary>
+          <p>
+            Contact the District Production Office. A fisheries
+            officer will explain what is required and help you
+            through the process.
+          </p>
+        </details>
+
+        <details>
+          <summary>What should I do if my animals are sick?</summary>
+          <p>
+            Report it early to your local veterinary officer or the
+            District Production Office. Keep sick animals apart from
+            healthy ones until you get advice.
+          </p>
+        </details>
+
+        <details>
+          <summary>How can my group get support?</summary>
+          <p>
+            Groups and cooperatives can ask the Commercial sector
+            for help with organisation, market information and
+            adding value to produce. Parish groups can also ask
+            about the Parish Development Model.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are the images on this site real photographs?</summary>
+          <p>
+            Some images on this site are illustrations and are
+            labelled as such. We are replacing them with photographs
+            from Soroti District.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
   <!-- STAFF SYSTEM -->
 
   <section class="staff-section" id="staff"
@@ -2080,6 +2438,8 @@
         <a href="#sectors">Our sectors</a>
         <a href="#services">Public services</a>
         <a href="#contact">Get help</a>
+        <a href="#report">Report a problem</a>
+        <a href="#faq">FAQ</a>
         {% if stats %}
         <a href="#performance">Our performance</a>
         {% endif %}
@@ -2092,6 +2452,10 @@
 
         {% if phone %}
         <a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>
+        {% endif %}
+
+        {% if whatsapp %}
+        <a href="https://wa.me/{{ whatsapp }}">WhatsApp</a>
         {% endif %}
 
         {% if email %}
@@ -2112,11 +2476,15 @@
       <p>Production Department</p>
 
       <p>Images on this site are illustrative.</p>
+
+      {% if updated %}<p>Last updated: {{ updated }}</p>{% endif %}
     </div>
 
   </div>
 
 </footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
 
 <script>
 (function () {
@@ -2161,6 +2529,20 @@
       if (window.innerWidth > 760) {
         closeMenu();
       }
+    });
+  }
+
+  /* Back to top */
+
+  var toTop = document.getElementById("to-top");
+
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 700);
+    }, { passive: true });
+
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -2236,6 +2618,19 @@
       observer.observe(element);
     });
   }
+
+  /* FAQ: keep one answer open at a time */
+
+  var faqs = document.querySelectorAll(".faq-list details");
+
+  faqs.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (!item.open) { return; }
+      faqs.forEach(function (other) {
+        if (other !== item) { other.open = false; }
+      });
+    });
+  });
 
   /* Accessible expandable sector cards */
 
