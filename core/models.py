@@ -202,3 +202,4 @@ from . import pwa_models  # noqa: E402,F401
 from . import auth_models  # noqa: E402,F401
 from . import schedule_models  # noqa: E402,F401
 from . import alerts  # noqa: E402,F401
+from . import maaif_models  # noqa: E402,F401
