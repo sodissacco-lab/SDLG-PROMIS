@@ -33,3 +33,8 @@ for _model in vet2_models.VET2_MODELS:
 from . import permit_models  # noqa: E402
 if not admin.site.is_registered(permit_models.MovementPermit):
     admin.site.register(permit_models.MovementPermit)
+from . import maaif_models  # noqa: E402
+
+for _model in maaif_models.MAAIF_MODELS:
+    if not admin.site.is_registered(_model):
+        admin.site.register(_model)

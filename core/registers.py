@@ -259,3 +259,19 @@ MENUS["Entomology"] += [
     "vermin-reports",
     "collaborations",
 ]
+
+# MAAIF quarterly report registers
+_add("input-releases", "Agro-inputs release", "record", "Seed, fertiliser, drugs, animals, fingerlings, hives and tools released to farmers or groups, with source and beneficiaries.", "Quantities released and beneficiaries reached.")
+_add("model-farmers", "Model farmers", "register", "Farmers chosen as models for an enterprise, with scale and what makes them a model.", "Model farmers registered and active.")
+_add("farmer-field-schools", "Farmer field schools", "register", "Field schools with enterprise, facilitator and members. Sessions are recorded under each school.", "Schools registered and members.")
+_add("ffs-sessions", "Field school sessions", "record", "Sessions held by a field school: date, topic and attendance.", "Sessions held and people attending.")
+_add("value-addition-facilities", "Value addition facilities", "register", "Mills, hullers, honey, fish and milk processing facilities with owner, volume processed and market.", "Facilities by type and whether they work.")
+_add("animal-facilities", "Crushes, dips and slaughter facilities", "register", "Cattle crushes, dips, slaughter slabs, abattoirs, quarantine stations and holding grounds, and whether they work.", "Facilities by type and condition.")
+_add("storage-facilities", "Storage facilities", "register", "Granaries, silos, grain bags and stores with capacity and produce stored.", "Facilities, capacity and produce stored.")
+_add("feed-resources", "Pastures and feed resources", "record", "Pasture acreage, silage, hay and concentrates with farmers served.", "Acreage, quantity and farmers by feed.")
+_add("stakeholders", "CSOs, NGOs and agro-input dealers", "register", "Organisations and dealers working in the district, with contacts and what they do.", "Stakeholders by type.")
+for _s in ("Crops", "Veterinary", "Fisheries", "Entomology"):
+    MENUS[_s] += ["input-releases", "model-farmers", "farmer-field-schools", "value-addition-facilities", "storage-facilities", "stakeholders"]
+MENUS["Veterinary"] += ["animal-facilities", "feed-resources"]
+MENUS["Commercial"] += ["input-releases", "value-addition-facilities", "stakeholders"]
+

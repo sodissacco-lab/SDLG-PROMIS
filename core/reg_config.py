@@ -363,4 +363,5 @@ from . import ent_com_config  # noqa: E402,F401
 from . import ent2_config  # noqa: E402,F401
 from . import import_config  # noqa: E402,F401
 from . import vet2_config  # noqa: E402,F401
+from . import maaif_config  # noqa: E402,F401
 from . import permit_registry  # noqa: E402,F401

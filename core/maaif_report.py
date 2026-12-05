@@ -17,6 +17,10 @@ from .crop_vet_models import (
 from .ent2_models import Apiary, BSFUnit, VerminReport
 from .ent_com_models import SurveillanceRound, Trap, TrapInspection, VectorCount, VectorIncident
 from .letterhead import sector_line
+from .maaif_models import (
+    AnimalFacility, FeedResource, FFSSession, FarmerFieldSchool, InputRelease, ModelFarmer, Stakeholder,
+    StorageFacility, ValueAdditionFacility,
+)
 from .models import Activity, Department
 from .narrative import _notes
 from .narrative_registers import keep_nonzero
@@ -362,19 +366,73 @@ def _entomology_tables(start, end):
     return out
 
 
+
+# ---------------------------------------------------------------- registers added for the Ministry format
+def _maaif_register_tables(start, end):
+    out = []
+    rows = []
+    for r in Stakeholder.objects.filter(status="active").select_related("sub_county").order_by("stakeholder_type", "name"):
+        rows.append([r.get_stakeholder_type_display(), r.name, r.focus or "-", str(r.sub_county), r.phone or "-"])
+    out.append(_t("A. 5. CSOs, NGOs and agro-input dealers", ["Type", "Name", "What they do or sell", "Sub-county", "Phone"], rows))
+
+    rows = []
+    for r in ModelFarmer.objects.filter(status="active", created_at__date__lte=end).select_related("farmer", "farmer__sub_county").order_by("sector", "farmer__name"):
+        rows.append([r.get_sector_display(), r.farmer.name, r.farmer.phone or "-", r.enterprise, r.scale or "-", str(r.farmer.sub_county)])
+    out.append(_t("A. 11.1 Model farmers", ["Sector", "Farmer", "Phone", "Enterprise", "Scale", "Sub-county"], rows))
+
+    rows = []
+    for fs in FarmerFieldSchool.objects.exclude(status="inactive").select_related("sub_county").order_by("sector", "name"):
+        ses = _in(FFSSession.objects.filter(school=fs), start, end)
+        agg = ses.aggregate(m=Sum("male"), f=Sum("female"))
+        rows.append([fs.name, fs.get_sector_display(), fs.enterprise, str(fs.sub_county), fs.members_male + fs.members_female,
+                     ses.count(), (agg["m"] or 0) + (agg["f"] or 0)])
+    out.append(_t("A. 11.2 Farmer field schools", ["School", "Sector", "Enterprise", "Sub-county", "Members", "Sessions this quarter", "Attendances"], rows))
+
+    rows = []
+    for r in _in(InputRelease.objects.all(), start, end).values("sector", "input_type", "item", "unit", "source").annotate(
+            q=Sum("quantity"), b=Sum("beneficiaries"), h=Sum("households")).order_by("sector", "input_type", "item"):
+        rows.append([_label(InputRelease._meta.get_field("sector").choices, r["sector"]),
+                     _label(InputRelease._meta.get_field("input_type").choices, r["input_type"]), r["item"], r["source"] or "-",
+                     _n(r["q"]), r["unit"], r["b"], r["h"]])
+    out.append(_t("B/C/D/E. Agro-inputs released to farmers (all sectors)",
+                  ["Sector", "Type", "Item", "Source", "Quantity", "Unit", "Beneficiaries", "Households"], rows))
+
+    rows = []
+    for key, label in StorageFacility._meta.get_field("facility_type").choices:
+        q = StorageFacility.objects.filter(facility_type=key, created_at__date__lte=end)
+        if q.exists():
+            a = q.aggregate(c=Sum("capacity_tonnes"), s=Sum("stored_tonnes"), f=Sum("farmers"), h=Sum("households"))
+            rows.append([label, q.count(), q.filter(status="active").count(), _n(a["c"]), _n(a["s"]), _n(a["f"]), _n(a["h"])])
+    out.append(_t("B. 12.5 Storage facilities", ["Type", "Facilities", "In use", "Capacity (t)", "Stored (t)", "Farmers", "Households"], rows))
+
+    rows = []
+    for r in ValueAdditionFacility.objects.select_related("sub_county").order_by("sector", "facility_type", "name"):
+        rows.append([r.get_facility_type_display(), r.name, str(r.sub_county), r.get_status_display(),
+                     _n(r.volume_tonnes), r.market_destination or "-"])
+    out.append(_t("B. 12.6 Value addition facilities (crops, livestock, fish and honey)",
+                  ["Type", "Name or owner", "Sub-county", "Functionality", "Volume processed (t)", "Market destinations"], rows))
+
+    rows = []
+    for key, label in FeedResource._meta.get_field("feed_type").choices:
+        q = _in(FeedResource.objects.filter(feed_type=key), start, end)
+        if q.exists():
+            a = q.aggregate(c=Sum("acreage"), t=Sum("quantity_tonnes"), f=Sum("farmers"), h=Sum("households"))
+            rows.append([label, _n(a["c"]), _n(a["t"]), _n(a["f"]), _n(a["h"])])
+    out.append(_t("C. 13.3 Feed resources for livestock", ["Feed resource", "Acreage", "Quantity (t)", "Farmers", "Households"], rows))
+
+    rows = []
+    for r in AnimalFacility.objects.select_related("sub_county").order_by("facility_type", "name"):
+        rows.append([r.get_facility_type_display(), r.name, str(r.sub_county), r.get_status_display(), r.livestock_served, r.households_served])
+    out.append(_t("C. 13.8 Crushes, dips, slaughter slabs and other animal facilities",
+                  ["Type", "Name or location", "Sub-county", "Condition", "Livestock served", "Households served"], rows))
+    return out
+
 # ---------------------------------------------------------------- F, G and items to complete by hand
 MANUAL_ITEMS = [
     ["A. 1-4", "District profile, headquarters facilities, tractor operations", "Administrative records"],
-    ["A. 5", "CSOs/NGOs and agro-input dealers operating in the district", "Not registered in the system"],
     ["A. 8-10", "Weather, food security situation and water for production", "Observed or from other offices"],
-    ["A. 11.2", "Farmer field schools", "Not recorded as a separate register"],
-    ["B. 12.6", "Crop value addition facilities (mills, hullers)", "Not registered in the system"],
-    ["B. 12.5", "Storage facilities by technology (silos, super grain bags)", "Only post-harvest records are captured"],
     ["C. 13.1", "Livestock ownership by farm size bracket", "Counts are recorded, not size brackets"],
-    ["C. 13.2-13.3", "Livestock technologies given, pastures and feed resources", "Not recorded in the system"],
-    ["C. 13.8", "Quarantine stations, holding grounds, animal crushes and dips", "Not registered in the system"],
-    ["D. 14.6", "Fish agro-processing and value addition", "Not recorded in the system"],
-    ["E. 15.2-15.4", "Honey and sericulture value addition and production", "Not recorded in the system"],
+    ["E. 15.3-15.4", "Sericulture production and value addition", "Not recorded in the system"],
 ]
 
 
@@ -444,6 +502,7 @@ def build(fy, quarter):
     tables = []
     tables += _activity_tables(qs)
     tables += _farmer_tables(start, end)
+    tables += _maaif_register_tables(start, end)
     tables += _crop_tables(start, end)
     tables += _livestock_tables(start, end)
     tables += _fisheries_tables(start, end, qs)
