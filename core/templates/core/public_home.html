@@ -252,11 +252,16 @@
     .nav-links a {
       padding: 10px 12px;
       border-radius: 999px;
-      color: #354c53;
-      font-size: 13px;
-      font-weight: 600;
+      color: #1c353d;
+      font-size: 14px;
+      font-weight: 700;
       text-decoration: none;
       transition: background .2s;
+    }
+
+    .nav-links a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .nav-links a:hover {
@@ -264,7 +269,8 @@
     }
 
     .nav-links .nav-login {
-      color: var(--white);
+      color: #fff;
+      font-weight: 700;
       background: var(--teal);
       padding-inline: 19px;
     }
