@@ -29,1521 +29,39 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-  <style>
-    :root {
-      --teal: #0b3c49;
-      --teal-light: #15596a;
-      --green: #286c43;
-      --green-light: #e8f2e8;
-      --gold: #f6b21b;
-      --cream: #f7f8f3;
-      --white: #fff;
-      --ink: #172b30;
-      --muted: #617178;
-      --border: #dce5e0;
-      --radius: 20px;
-      --shadow: 0 18px 50px rgba(11, 60, 73, .09);
-      --display: "Manrope", sans-serif;
-      --body: "DM Sans", sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font: 400 16px/1.7 var(--body);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-    }
-
-    .container {
-      width: min(1160px, calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 1000;
-      padding: 12px 18px;
-      background: var(--gold);
-      color: var(--teal);
-      border-radius: 8px;
-      transform: translateY(-160%);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 38px;
-    }
-
-    .section-heading h2 {
-      margin: 12px 0 14px;
-      color: var(--teal);
-      font: 800 clamp(30px, 4vw, 48px)/1.12 var(--display);
-      letter-spacing: -.045em;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 620px;
-    }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 13px 22px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      text-decoration: none;
-      font: 700 14px/1.2 var(--display);
-      transition: background .2s, color .2s, transform .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button-primary {
-      color: var(--teal);
-      background: var(--gold);
-    }
-
-    .button-primary:hover {
-      background: #ffd05a;
-    }
-
-    .button-outline {
-      color: var(--white);
-      border-color: rgba(255,255,255,.55);
-      background: rgba(255,255,255,.06);
-    }
-
-    .button-outline:hover {
-      background: rgba(255,255,255,.15);
-    }
-
-    .button-dark {
-      color: var(--white);
-      background: var(--teal);
-    }
-
-    .button-dark:hover {
-      background: var(--teal-light);
-    }
-
-    .arrow {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    /* Header */
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid rgba(11,60,73,.08);
-      backdrop-filter: blur(14px);
-    }
-
-    .header-inner {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      text-decoration: none;
-      margin-right: auto;
-    }
-
-    .brand img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      flex: 0 0 auto;
-    }
-
-    .brand-name {
-      display: block;
-      color: var(--teal);
-      font: 800 15px/1.3 var(--display);
-    }
-
-    .brand-subtitle {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .nav-links a {
-      padding: 10px 12px;
-      border-radius: 999px;
-      color: #1c353d;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background .2s;
-    }
-
-    .nav-links a:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    .nav-links a:hover {
-      background: var(--green-light);
-    }
-
-    .nav-links .nav-login {
-      color: #fff;
-      font-weight: 700;
-      background: var(--teal);
-      padding-inline: 19px;
-    }
-
-    .nav-links .nav-login:hover {
-      background: var(--teal-light);
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--teal);
-      background: white;
-      cursor: pointer;
-    }
-
-    .menu-toggle svg {
-      width: 22px;
-      height: 22px;
-      margin: auto;
-    }
-
-    /* Hero */
-
-    .hero {
-      position: relative;
-      min-height: 630px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: white;
-      background: var(--teal);
-      isolation: isolate;
-    }
-
-    .hero-photo {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 45%;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        linear-gradient(90deg,
-          rgba(5,35,43,.92) 0%,
-          rgba(5,35,43,.79) 40%,
-          rgba(5,35,43,.28) 100%),
-        linear-gradient(0deg,
-          rgba(5,35,43,.35),
-          transparent 55%);
-    }
-
-    .hero-content {
-      width: min(1160px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 100px 0 150px;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 25px;
-      color: #f8d47e;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .hero-kicker::before {
-      content: "";
-      width: 32px;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .hero h1 {
-      max-width: 800px;
-      margin: 0 0 24px;
-      font: 800 clamp(42px, 6.3vw, 76px)/1.08 var(--display);
-      letter-spacing: -.055em;
-    }
-
-    .hero h1 span {
-      color: #f6c54e;
-    }
-
-    .hero-description {
-      max-width: 590px;
-      margin: 0 0 32px;
-      color: rgba(255,255,255,.88);
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(5,35,43,.72);
-      border-top: 1px solid rgba(255,255,255,.15);
-    }
-
-    /* FIX: extra bottom padding so the quick-service cards
-       (which overlap the hero by 36px) no longer cover this text. */
-    .hero-bottom-inner {
-      min-height: 118px;
-      padding-bottom: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .hero-bottom p {
-      margin: 0;
-      color: rgba(255,255,255,.82);
-      font-size: 13px;
-    }
-
-    .hero-bottom a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: white;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* Quick services */
-
-    .quick-services {
-      position: relative;
-      z-index: 2;
-      margin-top: -36px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: white;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .quick-card {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      min-height: 110px;
-      padding: 22px;
-      text-decoration: none;
-      border-right: 1px solid var(--border);
-      transition: background .2s;
-    }
-
-    .quick-card:last-child {
-      border-right: 0;
-    }
-
-    .quick-card:hover {
-      background: var(--green-light);
-    }
-
-    .quick-icon {
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      flex: 0 0 auto;
-      color: var(--green);
-      background: var(--green-light);
-      border-radius: 14px;
-    }
-
-    .quick-icon svg {
-      width: 23px;
-      height: 23px;
-    }
-
-    .quick-card strong {
-      display: block;
-      color: var(--teal);
-      font: 700 14px/1.4 var(--display);
-    }
-
-    .quick-card small {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    /* Sector cards */
-
-    .sectors {
-      padding: 105px 0;
-    }
-
-    .sector-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .sector-card {
-      min-width: 0;
-      background: white;
-      border: 1px solid rgba(11,60,73,.07);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(11,60,73,.035);
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .sector-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-    }
-
-    .sector-photo-wrap {
-      position: relative;
-      height: 230px;
-      overflow: hidden;
-      background: #dce9df;
-    }
-
-    .sector-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s;
-    }
-
-    .sector-card:hover .sector-photo {
-      transform: scale(1.045);
-    }
-
-    .sector-number {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      color: var(--teal);
-      background: var(--gold);
-      font: 800 13px var(--display);
-    }
-
-    .sector-body {
-      padding: 25px;
-    }
-
-    .sector-body h3 {
-      margin: 0 0 10px;
-      color: var(--teal);
-      font: 800 23px/1.3 var(--display);
-      letter-spacing: -.025em;
-    }
-
-    .sector-body > p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .sector-details {
-      border-top: 1px solid var(--border);
-    }
-
-    .sector-details summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 0 0;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .sector-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .sector-details summary::after {
-      content: "+";
-      font-size: 22px;
-      font-weight: 400;
-    }
-
-    .sector-details[open] summary::after {
-      content: "−";
-    }
-
-    .sector-details ul {
-      display: grid;
-      gap: 9px;
-      margin: 15px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .sector-details li {
-      position: relative;
-      padding-left: 20px;
-      color: #53656a;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .sector-details li::before {
-      content: "";
-      position: absolute;
-      top: .65em;
-      left: 0;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-
-    /* Public statistics */
-
-    .performance {
-      padding: 82px 0;
-      color: white;
-      background: var(--teal);
-      overflow: hidden;
-    }
-
-    .performance .eyebrow {
-      color: #f6c54e;
-    }
-
-    .performance .section-heading h2 {
-      color: white;
-    }
-
-    .performance .section-heading p {
-      color: rgba(255,255,255,.72);
-    }
-
-    .performance-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(255,255,255,.2);
-      border-bottom: 1px solid rgba(255,255,255,.2);
-    }
-
-    .performance-item {
-      padding: 32px 26px 32px 0;
-      border-right: 1px solid rgba(255,255,255,.2);
-    }
-
-    .performance-item:not(:first-child) {
-      padding-left: 26px;
-    }
-
-    .performance-item:last-child {
-      border-right: 0;
-    }
-
-    .performance-value {
-      display: block;
-      color: #f6c54e;
-      font: 800 clamp(38px, 5vw, 62px)/1.2 var(--display);
-      letter-spacing: -.05em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .performance-label {
-      display: block;
-      margin-top: 9px;
-      color: white;
-      font: 600 15px/1.5 var(--display);
-    }
-
-    /* FIX: higher contrast (was .62) */
-    .performance-note {
-      margin: 22px 0 0;
-      color: rgba(255,255,255,.82);
-      font-size: 12px;
-    }
-
-    /* Services */
-
-    .public-services {
-      padding: 100px 0;
-      background: white;
-    }
-
-    .service-layout {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 70px;
-      align-items: start;
-    }
-
-    .service-intro {
-      position: sticky;
-      top: 110px;
-    }
-
-    .service-intro h2 {
-      margin: 12px 0 18px;
-      color: var(--teal);
-      font: 800 clamp(32px, 4vw, 48px)/1.12 var(--display);
-      letter-spacing: -.045em;
-    }
-
-    .service-intro p {
-      margin: 0 0 25px;
-      color: var(--muted);
-    }
-
-    .service-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .service-item {
-      display: grid;
-      grid-template-columns: 50px 1fr;
-      gap: 20px;
-      padding: 25px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .service-number {
-      color: var(--green);
-      font: 800 20px/1.4 var(--display);
-    }
-
-    .service-item h3 {
-      margin: 0 0 7px;
-      color: var(--teal);
-      font: 700 19px/1.4 var(--display);
-    }
-
-    .service-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    /* How to get help */
-
-    .help-section {
-      padding: 100px 0;
-      background: var(--green-light);
-    }
-
-    .help-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .help-card {
-      padding: 25px;
-      background: white;
-      border-radius: 16px;
-      border: 1px solid rgba(11,60,73,.06);
-    }
-
-    .help-card h3 {
-      margin: 0 0 10px;
-      color: var(--teal);
-      font: 700 19px/1.4 var(--display);
-    }
-
-    .help-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .help-contact {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      margin-top: 30px;
-      padding: 30px;
-      background: white;
-      border-radius: 16px;
-    }
-
-    .help-contact h3 {
-      margin: 0 0 7px;
-      color: var(--teal);
-      font: 800 21px var(--display);
-    }
-
-    .help-contact p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .contact-links a {
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* Announcements */
-
-    .updates {
-      padding: 90px 0;
-    }
-
-    .updates-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 30px;
-    }
-
-    .update-feature {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: white;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(11,60,73,.035);
-    }
-
-    .update-photo {
-      width: 100%;
-      height: 100%;
-      min-height: 260px;
-      object-fit: cover;
-    }
-
-    .update-content {
-      align-self: center;
-      padding: 30px;
-    }
-
-    .update-content h3 {
-      margin: 12px 0;
-      color: var(--teal);
-      font: 800 22px/1.35 var(--display);
-    }
-
-    .update-content p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .update-label {
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .update-side {
-      display: grid;
-      align-content: center;
-      gap: 18px;
-    }
-
-    .update-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 23px 25px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--teal);
-      font: 700 15px/1.5 var(--display);
-      text-decoration: none;
-      transition: background .2s;
-    }
-
-    .update-link:hover {
-      background: var(--green-light);
-    }
-
-    .update-link span {
-      color: var(--green);
-      font-size: 20px;
-    }
-
-    /* Staff portal */
-
-    .staff-section {
-      padding: 90px 0;
-      background: #eaf0ec;
-    }
-
-    .staff-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 35px;
-      padding: clamp(30px, 5vw, 65px);
-      color: white;
-      background: var(--teal);
-      border-radius: 24px;
-      overflow: hidden;
-    }
-
-    .staff-card::after {
-      content: "";
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      right: -100px;
-      bottom: -240px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      box-shadow: 0 0 0 35px rgba(255,255,255,.025),
-                  0 0 0 70px rgba(255,255,255,.025);
-      pointer-events: none;
-    }
-
-    .staff-card .eyebrow {
-      color: #f6c54e;
-    }
-
-    .staff-card h2 {
-      max-width: 700px;
-      margin: 14px 0;
-      font: 800 clamp(30px, 4.5vw, 47px)/1.15 var(--display);
-      letter-spacing: -.04em;
-    }
-
-    .staff-card p {
-      max-width: 600px;
-      margin: 0;
-      color: rgba(255,255,255,.75);
-      font-size: 15px;
-    }
-
-    .staff-card .button {
-      position: relative;
-      z-index: 1;
-      white-space: nowrap;
-    }
-
-    /* Footer */
-
-    .site-footer {
-      padding: 60px 0 25px;
-      color: rgba(255,255,255,.75);
-      background: #072d36;
-    }
-
-    .footer-main {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 50px;
-      padding-bottom: 45px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .footer-brand img {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-    }
-
-    .footer-brand strong {
-      color: white;
-      font: 800 15px/1.4 var(--display);
-    }
-
-    .footer-about p {
-      max-width: 340px;
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .footer-column h3 {
-      margin: 0 0 17px;
-      color: white;
-      font: 700 14px var(--display);
-    }
-
-    .footer-column a {
-      display: block;
-      width: fit-content;
-      margin-bottom: 11px;
-      color: rgba(255,255,255,.7);
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    .footer-column a:hover {
-      color: var(--gold);
-    }
-
-    .footer-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 20px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255,255,255,.14);
-      font-size: 12px;
-    }
-
-    .footer-bottom p {
-      margin: 0;
-    }
-
-
-    /* Alert banner (optional: pass `alert` in context) */
-
-    .alert-banner {
-      padding: 12px 20px;
-      color: #3d2a00;
-      background: var(--gold);
-      text-align: center;
-      font: 700 14px/1.5 var(--display);
-    }
-
-    /* Report a problem */
-
-    .report-section {
-      padding: 90px 0;
-      background: white;
-    }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .report-card {
-      padding: 26px;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    .report-card h3 {
-      margin: 0 0 8px;
-      color: var(--teal);
-      font: 700 19px/1.4 var(--display);
-    }
-
-    .report-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .report-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .button-whatsapp {
-      color: white;
-      background: #1c7c46;
-    }
-
-    .button-whatsapp:hover {
-      background: #166338;
-    }
-
-    /* Local officers (optional: pass `contacts` in context) */
-
-    .officers {
-      margin-top: 50px;
-    }
-
-    .officers h3 {
-      margin: 0 0 16px;
-      color: var(--teal);
-      font: 800 24px var(--display);
-    }
-
-    .officer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .officer-card {
-      padding: 18px 20px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    .officer-card strong {
-      display: block;
-      color: var(--teal);
-      font: 700 15px/1.4 var(--display);
-    }
-
-    .officer-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .officer-card a {
-      display: inline-block;
-      margin-top: 6px;
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* FAQ */
-
-    .faq-section {
-      padding: 90px 0;
-    }
-
-    .faq-list {
-      max-width: 820px;
-      border-top: 1px solid var(--border);
-    }
-
-    .faq-list details {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .faq-list summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 0;
-      color: var(--teal);
-      font: 700 17px/1.45 var(--display);
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .faq-list summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-list summary::after {
-      content: "+";
-      color: var(--green);
-      font-size: 24px;
-      font-weight: 400;
-    }
-
-    .faq-list details[open] summary::after {
-      content: "−";
-    }
-
-    .faq-list p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    /* Back to top */
-
-    .to-top {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 90;
-      display: none;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      color: var(--teal);
-      background: var(--gold);
-      border: 0;
-      border-radius: 50%;
-      box-shadow: var(--shadow);
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .to-top.show {
-      display: grid;
-    }
-
-    /* Responsive layout */
-
-    @media (max-width: 1050px) {
-      .nav-links a {
-        padding-inline: 9px;
-        font-size: 12px;
-      }
-
-      .sector-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .quick-card {
-        padding: 18px;
-      }
-
-      .help-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .officer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .service-layout {
-        gap: 40px;
-      }
-
-      .updates-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .header-inner {
-        min-height: 72px;
-      }
-
-      .brand img {
-        width: 44px;
-        height: 44px;
-      }
-
-      .brand-name {
-        font-size: 13px;
-      }
-
-      .brand-subtitle {
-        font-size: 10px;
-      }
-
-      .menu-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        padding: 15px 20px 22px;
-        background: white;
-        border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 13px 15px;
-        font-size: 14px;
-      }
-
-      .hero {
-        min-height: 600px;
-      }
-
-      .hero-content {
-        padding: 85px 0 140px;
-      }
-
-      .hero h1 {
-        font-size: clamp(39px, 8vw, 60px);
-      }
-
-      .hero-bottom-inner {
-        min-height: 110px;
-      }
-
-      .hero-bottom p {
-        max-width: 250px;
-      }
-
-      .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .quick-card:nth-child(2) {
-        border-right: 0;
-      }
-
-      .quick-card:nth-child(-n+2) {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .sectors,
-      .public-services,
-      .help-section {
-        padding: 75px 0;
-      }
-
-      .service-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .service-intro {
-        position: static;
-      }
-
-      .help-contact {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .update-feature {
-        grid-template-columns: 1fr;
-      }
-
-      .update-photo {
-        height: 240px;
-      }
-
-      .staff-card {
-        grid-template-columns: 1fr;
-      }
-
-      .staff-card .button {
-        justify-self: start;
-      }
-
-      .footer-main {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px;
-      }
-
-      .footer-about {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .container {
-        width: min(100% - 32px, 1160px);
-      }
-
-      .hero-content {
-        width: calc(100% - 32px);
-        padding-bottom: 175px;
-      }
-
-      .hero {
-        min-height: 660px;
-      }
-
-      .hero::before {
-        background: linear-gradient(
-          90deg,
-          rgba(5,35,43,.88),
-          rgba(5,35,43,.56)
-        );
-      }
-
-      .hero h1 {
-        font-size: 42px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      .hero-bottom-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        padding: 14px 0 52px;
-        gap: 5px;
-      }
-
-      .quick-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .quick-card {
-        min-height: 85px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .quick-card:last-child {
-        border-bottom: 0;
-      }
-
-      .sector-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sector-photo-wrap {
-        height: 245px;
-      }
-
-      .performance {
-        padding: 70px 0;
-      }
-
-      .performance-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .performance-item,
-      .performance-item:not(:first-child) {
-        padding: 22px 0;
-        border-right: 0;
-        border-bottom: 1px solid rgba(255,255,255,.2);
-      }
-
-      .performance-item:last-child {
-        border-bottom: 0;
-      }
-
-      .help-grid,
-      .report-grid,
-      .officer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .report-section,
-      .faq-section {
-        padding: 70px 0;
-      }
-
-      .help-contact {
-        padding: 24px;
-      }
-
-      .contact-links {
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .footer-main {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-about {
-        grid-column: auto;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <style>@layer properties;@layer theme{:root,:host{--font-sans: "DM Sans",ui-sans-serif,system-ui,sans-serif;--font-mono: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;--color-black: #000;--color-white: #fff;--spacing: 0.25rem;--container-md: 28rem;--container-lg: 32rem;--container-xl: 36rem;--container-2xl: 42rem;--container-3xl: 48rem;--text-xs: 0.75rem;--text-xs--line-height: calc(1 / 0.75);--text-sm: 0.875rem;--text-sm--line-height: calc(1.25 / 0.875);--text-base: 1rem;--text-base--line-height: calc(1.5 / 1);--text-lg: 1.125rem;--text-lg--line-height: calc(1.75 / 1.125);--text-xl: 1.25rem;--text-xl--line-height: calc(1.75 / 1.25);--text-2xl: 1.5rem;--text-2xl--line-height: calc(2 / 1.5);--text-3xl: 1.875rem;--text-3xl--line-height: calc(2.25 / 1.875);--text-4xl: 2.25rem;--text-4xl--line-height: calc(2.5 / 2.25);--text-5xl: 3rem;--text-5xl--line-height: 1;--font-weight-semibold: 600;--font-weight-bold: 700;--font-weight-extrabold: 800;--tracking-tight: -0.025em;--tracking-wide: 0.025em;--leading-tight: 1.25;--leading-snug: 1.375;--leading-relaxed: 1.625;--radius-lg: 0.5rem;--radius-xl: 0.75rem;--radius-2xl: 1rem;--radius-3xl: 1.5rem;--default-transition-duration: 150ms;--default-transition-timing-function: cubic-bezier(0.4,0,0.2,1);--default-font-family: var(--font-sans);--default-mono-font-family: var(--font-mono);--color-brand: #0b3c49;--color-brand-light: #15596a;--color-gold: #f6b21b;--color-leaf: #286c43;--color-mist: #e8f2e8;--color-cream: #f7f8f3;--color-ink: #172b30;--color-muted: #566a71;--color-line: #dce5e0;--font-display: "Manrope",ui-sans-serif,system-ui,sans-serif;}}@layer base{*,::after,::before,::backdrop,::file-selector-button{box-sizing: border-box;margin: 0;padding: 0;border: 0 solid;}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;tab-size: 4;font-family: var(--default-font-family,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji');font-feature-settings: var(--default-font-feature-settings,normal);font-variation-settings: var(--default-font-variation-settings,normal);-webkit-tap-highlight-color: transparent;}hr{height: 0;color: inherit;border-top-width: 1px;}abbr:where([title]){-webkit-text-decoration: underline dotted;text-decoration: underline dotted;}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit;}a{color: inherit;-webkit-text-decoration: inherit;text-decoration: inherit;}b,strong{font-weight: bolder;}code,kbd,samp,pre{font-family: var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace);font-feature-settings: var(--default-mono-font-feature-settings,normal);font-variation-settings: var(--default-mono-font-variation-settings,normal);font-size: 1em;}small{font-size: 80%;}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline;}sub{bottom: -0.25em;}sup{top: -0.5em;}table{text-indent: 0;border-color: inherit;border-collapse: collapse;}:-moz-focusring:where(:not(iframe)){outline: auto;}progress{vertical-align: baseline;}summary{display: list-item;}ol,ul,menu{list-style: none;}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle;}img,video{max-width: 100%;height: auto;}button,input,select,optgroup,textarea,::file-selector-button{font: inherit;font-feature-settings: inherit;font-variation-settings: inherit;letter-spacing: inherit;color: inherit;border-radius: 0;background-color: transparent;opacity: 1;}:where(select:is([multiple],[size])) optgroup{font-weight: bolder;}:where(select:is([multiple],[size])) optgroup option{padding-inline-start: 20px;}::file-selector-button{margin-inline-end: 4px;}::placeholder{opacity: 1;}@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px){::placeholder{color: currentcolor;@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,currentcolor 50%,transparent);}}}textarea{resize: vertical;}::-webkit-search-decoration{-webkit-appearance: none;}::-webkit-date-and-time-value{min-height: 1lh;text-align: inherit;}::-webkit-datetime-edit{display: inline-flex;}::-webkit-datetime-edit-fields-wrapper{padding: 0;}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-block: 0;}::-webkit-calendar-picker-indicator{line-height: 1;}:-moz-ui-invalid{box-shadow: none;}button,input:where([type='button'],[type='reset'],[type='submit']),::file-selector-button{appearance: button;}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto;}[hidden]:where(:not([hidden='until-found'])){display: none !important;}}@layer utilities{.pointer-events-none{pointer-events: none;}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;border-width: 0;}.absolute{position: absolute;}.fixed{position: fixed;}.relative{position: relative;}.static{position: static;}.sticky{position: sticky;}.inset-0{inset: 0px;}.-top-32{top: calc(var(--spacing) * -32);}.top-0{top: 0px;}.top-5{top: calc(var(--spacing) * 5);}.-right-32{right: calc(var(--spacing) * -32);}.right-6{right: calc(var(--spacing) * 6);}.bottom-6{bottom: calc(var(--spacing) * 6);}.left-5{left: calc(var(--spacing) * 5);}.isolate{isolation: isolate;}.-z-10{z-index: calc(10 * -1);}.-z-20{z-index: calc(20 * -1);}.z-10{z-index: 10;}.z-50{z-index: 50;}.z-\[100\]{z-index: 100;}.mx-auto{margin-inline: auto;}.-mt-20{margin-top: calc(var(--spacing) * -20);}.mt-0\.5{margin-top: calc(var(--spacing) * 0.5);}.mt-1{margin-top: var(--spacing);}.mt-2{margin-top: calc(var(--spacing) * 2);}.mt-3{margin-top: calc(var(--spacing) * 3);}.mt-4{margin-top: calc(var(--spacing) * 4);}.mt-5{margin-top: calc(var(--spacing) * 5);}.mt-6{margin-top: calc(var(--spacing) * 6);}.mt-8{margin-top: calc(var(--spacing) * 8);}.mt-9{margin-top: calc(var(--spacing) * 9);}.mt-10{margin-top: calc(var(--spacing) * 10);}.mt-12{margin-top: calc(var(--spacing) * 12);}.mt-14{margin-top: calc(var(--spacing) * 14);}.mr-auto{margin-right: auto;}.mb-1{margin-bottom: var(--spacing);}.ml-2{margin-left: calc(var(--spacing) * 2);}.ml-5{margin-left: calc(var(--spacing) * 5);}.block{display: block;}.flex{display: flex;}.grid{display: grid;}.hidden{display: none;}.inline-block{display: inline-block;}.inline-flex{display: inline-flex;}.aspect-\[16\/8\]{aspect-ratio: 16/8;}.size-2{width: calc(var(--spacing) * 2);height: calc(var(--spacing) * 2);}.size-6{width: calc(var(--spacing) * 6);height: calc(var(--spacing) * 6);}.size-10{width: calc(var(--spacing) * 10);height: calc(var(--spacing) * 10);}.size-11{width: calc(var(--spacing) * 11);height: calc(var(--spacing) * 11);}.size-12{width: calc(var(--spacing) * 12);height: calc(var(--spacing) * 12);}.size-\[28rem\]{width: 28rem;height: 28rem;}.size-full{width: 100%;height: 100%;}.min-h-\[76px\]{min-height: 76px;}.min-h-\[340px\]{min-height: 340px;}.min-h-\[420px\]{min-height: 420px;}.min-h-\[min\(88vh\,780px\)\]{min-height: min(88vh,780px);}.w-12{width: calc(var(--spacing) * 12);}.w-\[min\(860px\,100\%-2\.5rem\)\]{width: min(860px,100% - 2.5rem);}.w-\[min\(1200px\,100\%-2\.5rem\)\]{width: min(1200px,100% - 2.5rem);}.w-full{width: 100%;}.max-w-2xl{max-width: var(--container-2xl);}.max-w-3xl{max-width: var(--container-3xl);}.max-w-\[1200px\]{max-width: 1200px;}.max-w-\[1360px\]{max-width: 1360px;}.max-w-lg{max-width: var(--container-lg);}.max-w-md{max-width: var(--container-md);}.max-w-xl{max-width: var(--container-xl);}.min-w-0{min-width: 0px;}.flex-1{flex: 1;}.flex-none{flex: none;}.grow{flex-grow: 1;}.translate-y-4{--tw-translate-y: calc(var(--spacing) * 4);translate: var(--tw-translate-x) var(--tw-translate-y);}.cursor-pointer{cursor: pointer;}.list-disc{list-style-type: disc;}.list-none{list-style-type: none;}.auto-rows-fr{grid-auto-rows: minmax(0,1fr);}.flex-col{flex-direction: column;}.flex-wrap{flex-wrap: wrap;}.place-items-center{place-items: center;}.items-center{align-items: center;}.justify-between{justify-content: space-between;}.justify-center{justify-content: center;}.justify-end{justify-content: flex-end;}.gap-0\.5{gap: calc(var(--spacing) * 0.5);}.gap-1{gap: var(--spacing);}.gap-2{gap: calc(var(--spacing) * 2);}.gap-2\.5{gap: calc(var(--spacing) * 2.5);}.gap-3{gap: calc(var(--spacing) * 3);}.gap-4{gap: calc(var(--spacing) * 4);}.gap-5{gap: calc(var(--spacing) * 5);}.gap-6{gap: calc(var(--spacing) * 6);}.gap-8{gap: calc(var(--spacing) * 8);}.gap-12{gap: calc(var(--spacing) * 12);}.gap-px{gap: 1px;}:where(.space-y-2 > :not(:last-child)){--tw-space-y-reverse: 0;margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));}.gap-x-8{column-gap: calc(var(--spacing) * 8);}.gap-y-2{row-gap: calc(var(--spacing) * 2);}:where(.divide-y > :not(:last-child)){--tw-divide-y-reverse: 0;border-bottom-style: var(--tw-border-style);border-top-style: var(--tw-border-style);border-top-width: calc(1px * var(--tw-divide-y-reverse));border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));}:where(.divide-line > :not(:last-child)){border-color: var(--color-line);}.overflow-hidden{overflow: hidden;}.rounded-2xl{border-radius: var(--radius-2xl);}.rounded-3xl{border-radius: var(--radius-3xl);}.rounded-\[2\.5rem\]{border-radius: 2.5rem;}.rounded-full{border-radius: calc(infinity * 1px);}.rounded-xl{border-radius: var(--radius-xl);}.border{border-style: var(--tw-border-style);border-width: 1px;}.border-2{border-style: var(--tw-border-style);border-width: 2px;}.border-\[48px\]{border-style: var(--tw-border-style);border-width: 48px;}.border-y{border-block-style: var(--tw-border-style);border-block-width: 1px;}.border-t{border-top-style: var(--tw-border-style);border-top-width: 1px;}.border-t-4{border-top-style: var(--tw-border-style);border-top-width: 4px;}.border-b{border-bottom-style: var(--tw-border-style);border-bottom-width: 1px;}.border-brand{border-color: var(--color-brand);}.border-brand\/10{border-color: color-mix(in srgb,#0b3c49 10%,transparent);@supports (color: color-mix(in lab,red,red)){border-color: color-mix(in oklab,var(--color-brand) 10%,transparent);}}.border-line{border-color: var(--color-line);}.border-white\/5{border-color: color-mix(in srgb,#fff 5%,transparent);@supports (color: color-mix(in lab,red,red)){border-color: color-mix(in oklab,var(--color-white) 5%,transparent);}}.border-white\/15{border-color: color-mix(in srgb,#fff 15%,transparent);@supports (color: color-mix(in lab,red,red)){border-color: color-mix(in oklab,var(--color-white) 15%,transparent);}}.border-white\/25{border-color: color-mix(in srgb,#fff 25%,transparent);@supports (color: color-mix(in lab,red,red)){border-color: color-mix(in oklab,var(--color-white) 25%,transparent);}}.border-white\/70{border-color: color-mix(in srgb,#fff 70%,transparent);@supports (color: color-mix(in lab,red,red)){border-color: color-mix(in oklab,var(--color-white) 70%,transparent);}}.border-t-\[\#c8501e\]{border-top-color: #c8501e;}.border-t-brand-light{border-top-color: var(--color-brand-light);}.border-t-gold{border-top-color: var(--color-gold);}.bg-\[\#1f8f4e\]{background-color: #1f8f4e;}.bg-\[\#071f26\]{background-color: #071f26;}.bg-brand{background-color: var(--color-brand);}.bg-brand-light{background-color: var(--color-brand-light);}.bg-brand-light\/60{background-color: color-mix(in srgb,#15596a 60%,transparent);@supports (color: color-mix(in lab,red,red)){background-color: color-mix(in oklab,var(--color-brand-light) 60%,transparent);}}.bg-cream{background-color: var(--color-cream);}.bg-gold{background-color: var(--color-gold);}.bg-mist{background-color: var(--color-mist);}.bg-white{background-color: var(--color-white);}.bg-white\/10{background-color: color-mix(in srgb,#fff 10%,transparent);@supports (color: color-mix(in lab,red,red)){background-color: color-mix(in oklab,var(--color-white) 10%,transparent);}}.bg-white\/15{background-color: color-mix(in srgb,#fff 15%,transparent);@supports (color: color-mix(in lab,red,red)){background-color: color-mix(in oklab,var(--color-white) 15%,transparent);}}.bg-white\/95{background-color: color-mix(in srgb,#fff 95%,transparent);@supports (color: color-mix(in lab,red,red)){background-color: color-mix(in oklab,var(--color-white) 95%,transparent);}}.bg-gradient-to-br{--tw-gradient-position: to bottom right in oklab;background-image: linear-gradient(var(--tw-gradient-stops));}.bg-gradient-to-t{--tw-gradient-position: to top in oklab;background-image: linear-gradient(var(--tw-gradient-stops));}.bg-\[linear-gradient\(90deg\,rgba\(5\,35\,43\,\.94\)_0\%\,rgba\(5\,35\,43\,\.78\)_45\%\,rgba\(5\,35\,43\,\.25\)_100\%\)\,linear-gradient\(0deg\,rgba\(5\,35\,43\,\.5\)\,transparent_55\%\)\]{background-image: linear-gradient(90deg,rgba(5,35,43,.94) 0%,rgba(5,35,43,.78) 45%,rgba(5,35,43,.25) 100%),linear-gradient(0deg,rgba(5,35,43,.5),transparent 55%);}.bg-\[linear-gradient\(120deg\,\#0b3c49\,\#15596a\)\]{background-image: linear-gradient(120deg,#0b3c49,#15596a);}.from-\[\#1d5e3a\]{--tw-gradient-from: #1d5e3a;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#2a5d7a\]{--tw-gradient-from: #2a5d7a;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#4f7a1f\]{--tw-gradient-from: #4f7a1f;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#7a4a22\]{--tw-gradient-from: #7a4a22;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#8a6a12\]{--tw-gradient-from: #8a6a12;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#05232b\]\/95{--tw-gradient-from: color-mix(in oklab,#05232b 95%,transparent);--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-\[\#15596a\]{--tw-gradient-from: #15596a;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.from-brand{--tw-gradient-from: var(--color-brand);--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.via-\[\#05232b\]\/55{--tw-gradient-via: color-mix(in oklab,#05232b 55%,transparent);--tw-gradient-via-stops: var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-via) var(--tw-gradient-via-position),var(--tw-gradient-to) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-via-stops);}.to-\[\#0a2f3a\]{--tw-gradient-to: #0a2f3a;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.to-\[\#0b3c49\]{--tw-gradient-to: #0b3c49;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.to-transparent{--tw-gradient-to: transparent;--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position));}.object-contain{object-fit: contain;}.object-cover{object-fit: cover;}.object-\[center_45\%\]{object-position: center 45%;}.p-5{padding: calc(var(--spacing) * 5);}.p-6{padding: calc(var(--spacing) * 6);}.p-7{padding: calc(var(--spacing) * 7);}.p-8{padding: calc(var(--spacing) * 8);}.px-3{padding-inline: calc(var(--spacing) * 3);}.px-4{padding-inline: calc(var(--spacing) * 4);}.px-5{padding-inline: calc(var(--spacing) * 5);}.px-6{padding-inline: calc(var(--spacing) * 6);}.px-7{padding-inline: calc(var(--spacing) * 7);}.px-8{padding-inline: calc(var(--spacing) * 8);}.py-1{padding-block: var(--spacing);}.py-1\.5{padding-block: calc(var(--spacing) * 1.5);}.py-2\.5{padding-block: calc(var(--spacing) * 2.5);}.py-3{padding-block: calc(var(--spacing) * 3);}.py-3\.5{padding-block: calc(var(--spacing) * 3.5);}.py-4{padding-block: calc(var(--spacing) * 4);}.py-5{padding-block: calc(var(--spacing) * 5);}.py-7{padding-block: calc(var(--spacing) * 7);}.py-16{padding-block: calc(var(--spacing) * 16);}.py-20{padding-block: calc(var(--spacing) * 20);}.pt-3{padding-top: calc(var(--spacing) * 3);}.pt-6{padding-top: calc(var(--spacing) * 6);}.pt-20{padding-top: calc(var(--spacing) * 20);}.pt-24{padding-top: calc(var(--spacing) * 24);}.pb-20{padding-bottom: calc(var(--spacing) * 20);}.pb-40{padding-bottom: calc(var(--spacing) * 40);}.text-center{text-align: center;}.font-display{font-family: var(--font-display);}.font-sans{font-family: var(--font-sans);}.text-2xl{font-size: var(--text-2xl);line-height: var(--tw-leading,var(--text-2xl--line-height));}.text-3xl{font-size: var(--text-3xl);line-height: var(--tw-leading,var(--text-3xl--line-height));}.text-4xl{font-size: var(--text-4xl);line-height: var(--tw-leading,var(--text-4xl--line-height));}.text-5xl{font-size: var(--text-5xl);line-height: var(--tw-leading,var(--text-5xl--line-height));}.text-base{font-size: var(--text-base);line-height: var(--tw-leading,var(--text-base--line-height));}.text-lg{font-size: var(--text-lg);line-height: var(--tw-leading,var(--text-lg--line-height));}.text-sm{font-size: var(--text-sm);line-height: var(--tw-leading,var(--text-sm--line-height));}.text-xl{font-size: var(--text-xl);line-height: var(--tw-leading,var(--text-xl--line-height));}.text-xs{font-size: var(--text-xs);line-height: var(--tw-leading,var(--text-xs--line-height));}.text-\[14px\]{font-size: 14px;}.text-\[15px\]{font-size: 15px;}.text-\[clamp\(2\.4rem\,6vw\,4\.6rem\)\]{font-size: clamp(2.4rem,6vw,4.6rem);}.leading-\[1\.05\]{--tw-leading: 1.05;line-height: 1.05;}.leading-none{--tw-leading: 1;line-height: 1;}.leading-relaxed{--tw-leading: var(--leading-relaxed);line-height: var(--leading-relaxed);}.leading-snug{--tw-leading: var(--leading-snug);line-height: var(--leading-snug);}.leading-tight{--tw-leading: var(--leading-tight);line-height: var(--leading-tight);}.font-bold{--tw-font-weight: var(--font-weight-bold);font-weight: var(--font-weight-bold);}.font-extrabold{--tw-font-weight: var(--font-weight-extrabold);font-weight: var(--font-weight-extrabold);}.font-semibold{--tw-font-weight: var(--font-weight-semibold);font-weight: var(--font-weight-semibold);}.tracking-tight{--tw-tracking: var(--tracking-tight);letter-spacing: var(--tracking-tight);}.tracking-wide{--tw-tracking: var(--tracking-wide);letter-spacing: var(--tracking-wide);}.whitespace-nowrap{white-space: nowrap;}.text-\[\#1c353d\]{color: #1c353d;}.text-\[\#a4561a\]{color: #a4561a;}.text-brand{color: var(--color-brand);}.text-gold{color: var(--color-gold);}.text-ink{color: var(--color-ink);}.text-leaf{color: var(--color-leaf);}.text-muted{color: var(--color-muted);}.text-white{color: var(--color-white);}.text-white\/60{color: color-mix(in srgb,#fff 60%,transparent);@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,var(--color-white) 60%,transparent);}}.text-white\/65{color: color-mix(in srgb,#fff 65%,transparent);@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,var(--color-white) 65%,transparent);}}.text-white\/80{color: color-mix(in srgb,#fff 80%,transparent);@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,var(--color-white) 80%,transparent);}}.text-white\/85{color: color-mix(in srgb,#fff 85%,transparent);@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,var(--color-white) 85%,transparent);}}.text-white\/90{color: color-mix(in srgb,#fff 90%,transparent);@supports (color: color-mix(in lab,red,red)){color: color-mix(in oklab,var(--color-white) 90%,transparent);}}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);}.antialiased{-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;}.opacity-0{opacity: 0%;}.shadow-\[0_24px_60px_rgba\(11\,60\,73\,\.16\)\]{--tw-shadow: 0 24px 60px var(--tw-shadow-color,rgba(11,60,73,.16));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}.shadow-\[0_24px_60px_rgba\(11\,60\,73\,\.25\)\]{--tw-shadow: 0 24px 60px var(--tw-shadow-color,rgba(11,60,73,.25));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}.shadow-lg{--tw-shadow: 0 10px 15px -3px var(--tw-shadow-color,rgb(0 0 0 / 0.1)),0 4px 6px -4px var(--tw-shadow-color,rgb(0 0 0 / 0.1));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}.shadow-sm{--tw-shadow: 0 1px 3px 0 var(--tw-shadow-color,rgb(0 0 0 / 0.1)),0 1px 2px -1px var(--tw-shadow-color,rgb(0 0 0 / 0.1));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}.shadow-black\/20{--tw-shadow-color: color-mix(in srgb,#000 20%,transparent);@supports (color: color-mix(in lab,red,red)){--tw-shadow-color: color-mix(in oklab,color-mix(in oklab,var(--color-black) 20%,transparent) var(--tw-shadow-alpha),transparent);}}.backdrop-blur{--tw-backdrop-blur: blur(8px);-webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);}.transition{transition-property: color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function: var(--tw-ease,var(--default-transition-timing-function));transition-duration: var(--tw-duration,var(--default-transition-duration));}.duration-300{--tw-duration: 300ms;transition-duration: 300ms;}.duration-700{--tw-duration: 700ms;transition-duration: 700ms;}.group-open\:rotate-45:is(:where(.group):is([open],:popover-open,:open) *){rotate: 45deg;}@media (hover: hover){.group-hover\:translate-x-1:is(:where(.group):hover *){--tw-translate-x: var(--spacing);translate: var(--tw-translate-x) var(--tw-translate-y);}.group-hover\:bg-leaf:is(:where(.group):hover *){background-color: var(--color-leaf);}.group-hover\:text-white:is(:where(.group):hover *){color: var(--color-white);}.group-hover\/card\:scale-105:is(:where(.group\/card):hover *){--tw-scale-x: 105%;--tw-scale-y: 105%;--tw-scale-z: 105%;scale: var(--tw-scale-x) var(--tw-scale-y);}}.marker\:text-gold ::marker{color: var(--color-gold);}.marker\:text-gold::marker{color: var(--color-gold);}.marker\:text-gold ::-webkit-details-marker{color: var(--color-gold);}.marker\:text-gold::-webkit-details-marker{color: var(--color-gold);}@media (hover: hover){.hover\:-translate-y-0\.5:hover{--tw-translate-y: calc(var(--spacing) * -0.5);translate: var(--tw-translate-x) var(--tw-translate-y);}.hover\:border-brand:hover{border-color: var(--color-brand);}.hover\:bg-\[\#187a41\]:hover{background-color: #187a41;}.hover\:bg-\[\#ffc340\]:hover{background-color: #ffc340;}.hover\:bg-brand:hover{background-color: var(--color-brand);}.hover\:bg-brand-light:hover{background-color: var(--color-brand-light);}.hover\:bg-mist:hover{background-color: var(--color-mist);}.hover\:bg-white:hover{background-color: var(--color-white);}.hover\:text-brand:hover{color: var(--color-brand);}.hover\:text-white:hover{color: var(--color-white);}.hover\:underline:hover{text-decoration-line: underline;}.hover\:shadow-\[0_24px_55px_rgba\(11\,60\,73\,\.25\)\]:hover{--tw-shadow: 0 24px 55px var(--tw-shadow-color,rgba(11,60,73,.25));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}}.focus\:not-sr-only:focus{position: static;width: auto;height: auto;padding: 0;margin: 0;overflow: visible;clip-path: none;white-space: normal;}.focus\:fixed:focus{position: fixed;}.focus\:top-3:focus{top: calc(var(--spacing) * 3);}.focus\:left-3:focus{left: calc(var(--spacing) * 3);}.focus\:z-\[200\]:focus{z-index: 200;}.focus\:rounded-lg:focus{border-radius: var(--radius-lg);}.focus\:bg-gold:focus{background-color: var(--color-gold);}.focus\:px-4:focus{padding-inline: calc(var(--spacing) * 4);}.focus\:py-2:focus{padding-block: calc(var(--spacing) * 2);}.focus\:font-bold:focus{--tw-font-weight: var(--font-weight-bold);font-weight: var(--font-weight-bold);}.focus\:text-ink:focus{color: var(--color-ink);}@media (width < 1020px){.max-\[1020px\]\:absolute{position: absolute;}.max-\[1020px\]\:inset-x-0{inset-inline: 0px;}.max-\[1020px\]\:top-full{top: 100%;}.max-\[1020px\]\:mt-2{margin-top: calc(var(--spacing) * 2);}.max-\[1020px\]\:flex-col{flex-direction: column;}.max-\[1020px\]\:items-stretch{align-items: stretch;}.max-\[1020px\]\:gap-0{gap: 0px;}.max-\[1020px\]\:border-b{border-bottom-style: var(--tw-border-style);border-bottom-width: 1px;}.max-\[1020px\]\:border-line{border-color: var(--color-line);}.max-\[1020px\]\:bg-white{background-color: var(--color-white);}.max-\[1020px\]\:p-3{padding: calc(var(--spacing) * 3);}.max-\[1020px\]\:text-center{text-align: center;}.max-\[1020px\]\:shadow-xl{--tw-shadow: 0 20px 25px -5px var(--tw-shadow-color,rgb(0 0 0 / 0.1)),0 8px 10px -6px var(--tw-shadow-color,rgb(0 0 0 / 0.1));box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}}@media (width >= 1021px){.min-\[1021px\]\:flex{display: flex;}.min-\[1021px\]\:hidden{display: none;}}@media (width >= 40rem){.sm\:col-span-2{grid-column: span 2 / span 2;}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr));}.sm\:border-r{border-right-style: var(--tw-border-style);border-right-width: 1px;}.sm\:border-b-0{border-bottom-style: var(--tw-border-style);border-bottom-width: 0px;}.sm\:border-l{border-left-style: var(--tw-border-style);border-left-width: 1px;}.sm\:px-6{padding-inline: calc(var(--spacing) * 6);}.sm\:pt-24{padding-top: calc(var(--spacing) * 24);}.sm\:text-4xl{font-size: var(--text-4xl);line-height: var(--tw-leading,var(--text-4xl--line-height));}.sm\:text-5xl{font-size: var(--text-5xl);line-height: var(--tw-leading,var(--text-5xl--line-height));}}@media (width >= 48rem){.md\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr));}.md\:grid-cols-\[2fr_1fr_1fr\]{grid-template-columns: 2fr 1fr 1fr;}.md\:flex-row{flex-direction: row;}.md\:items-center{align-items: center;}.md\:justify-between{justify-content: space-between;}.md\:p-12{padding: calc(var(--spacing) * 12);}}@media (width >= 64rem){.lg\:sticky{position: sticky;}.lg\:top-28{top: calc(var(--spacing) * 28);}.lg\:col-span-2{grid-column: span 2 / span 2;}.lg\:row-span-2{grid-row: span 2 / span 2;}.lg\:min-h-0{min-height: 0px;}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr));}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr));}.lg\:grid-cols-\[3fr_2fr\]{grid-template-columns: 3fr 2fr;}.lg\:grid-cols-\[5fr_7fr\]{grid-template-columns: 5fr 7fr;}.lg\:gap-20{gap: calc(var(--spacing) * 20);}.lg\:self-start{align-self: flex-start;}.lg\:border-r{border-right-style: var(--tw-border-style);border-right-width: 1px;}.lg\:border-b-0{border-bottom-style: var(--tw-border-style);border-bottom-width: 0px;}.lg\:border-l-0{border-left-style: var(--tw-border-style);border-left-width: 0px;}.lg\:py-24{padding-block: calc(var(--spacing) * 24);}.lg\:py-28{padding-block: calc(var(--spacing) * 28);}.lg\:pb-28{padding-bottom: calc(var(--spacing) * 28);}.lg\:pb-48{padding-bottom: calc(var(--spacing) * 48);}}.\[\&_a\:focus-visible\]\:outline-3 a:focus-visible{outline-style: var(--tw-outline-style);outline-width: 3px;}.\[\&_a\:focus-visible\]\:outline-gold a:focus-visible{outline-color: var(--color-gold);}.\[\&_a\:hover\]\:text-gold a:hover{color: var(--color-gold);}.\[\&_a\:not\(\.login\)\]\:rounded-full a:not(.login){border-radius: calc(infinity * 1px);}.\[\&_a\:not\(\.login\)\]\:px-3 a:not(.login){padding-inline: calc(var(--spacing) * 3);}.\[\&_a\:not\(\.login\)\]\:py-2\.5 a:not(.login){padding-block: calc(var(--spacing) * 2.5);}.\[\&_a\:not\(\.login\)\:hover\]\:bg-mist a:not(.login):hover{background-color: var(--color-mist);}.\[\&\.open\]\:flex.open{display: flex;}.\[\&\.show\]\:translate-y-0.show{--tw-translate-y: 0px;translate: var(--tw-translate-x) var(--tw-translate-y);}.\[\&\.show\]\:opacity-100.show{opacity: 100%;}.\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker{display: none;}}html{scroll-behavior: smooth;scroll-padding-top: 96px;}@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto;}*{transition: none !important;}}@property --tw-translate-x{syntax: "*";inherits: false;initial-value: 0;}@property --tw-translate-y{syntax: "*";inherits: false;initial-value: 0;}@property --tw-translate-z{syntax: "*";inherits: false;initial-value: 0;}@property --tw-space-y-reverse{syntax: "*";inherits: false;initial-value: 0;}@property --tw-divide-y-reverse{syntax: "*";inherits: false;initial-value: 0;}@property --tw-border-style{syntax: "*";inherits: false;initial-value: solid;}@property --tw-gradient-position{syntax: "*";inherits: false;}@property --tw-gradient-from{syntax: "<color>";inherits: false;initial-value: #0000;}@property --tw-gradient-via{syntax: "<color>";inherits: false;initial-value: #0000;}@property --tw-gradient-to{syntax: "<color>";inherits: false;initial-value: #0000;}@property --tw-gradient-stops{syntax: "*";inherits: false;}@property --tw-gradient-via-stops{syntax: "*";inherits: false;}@property --tw-gradient-from-position{syntax: "<length-percentage>";inherits: false;initial-value: 0%;}@property --tw-gradient-via-position{syntax: "<length-percentage>";inherits: false;initial-value: 50%;}@property --tw-gradient-to-position{syntax: "<length-percentage>";inherits: false;initial-value: 100%;}@property --tw-leading{syntax: "*";inherits: false;}@property --tw-font-weight{syntax: "*";inherits: false;}@property --tw-tracking{syntax: "*";inherits: false;}@property --tw-ordinal{syntax: "*";inherits: false;}@property --tw-slashed-zero{syntax: "*";inherits: false;}@property --tw-numeric-figure{syntax: "*";inherits: false;}@property --tw-numeric-spacing{syntax: "*";inherits: false;}@property --tw-numeric-fraction{syntax: "*";inherits: false;}@property --tw-shadow{syntax: "*";inherits: false;initial-value: 0 0 #0000;}@property --tw-shadow-color{syntax: "*";inherits: false;}@property --tw-shadow-alpha{syntax: "<percentage>";inherits: false;initial-value: 100%;}@property --tw-inset-shadow{syntax: "*";inherits: false;initial-value: 0 0 #0000;}@property --tw-inset-shadow-color{syntax: "*";inherits: false;}@property --tw-inset-shadow-alpha{syntax: "<percentage>";inherits: false;initial-value: 100%;}@property --tw-ring-color{syntax: "*";inherits: false;}@property --tw-ring-shadow{syntax: "*";inherits: false;initial-value: 0 0 #0000;}@property --tw-inset-ring-color{syntax: "*";inherits: false;}@property --tw-inset-ring-shadow{syntax: "*";inherits: false;initial-value: 0 0 #0000;}@property --tw-ring-inset{syntax: "*";inherits: false;}@property --tw-ring-offset-width{syntax: "<length>";inherits: false;initial-value: 0px;}@property --tw-ring-offset-color{syntax: "*";inherits: false;initial-value: #fff;}@property --tw-ring-offset-shadow{syntax: "*";inherits: false;initial-value: 0 0 #0000;}@property --tw-backdrop-blur{syntax: "*";inherits: false;}@property --tw-backdrop-brightness{syntax: "*";inherits: false;}@property --tw-backdrop-contrast{syntax: "*";inherits: false;}@property --tw-backdrop-grayscale{syntax: "*";inherits: false;}@property --tw-backdrop-hue-rotate{syntax: "*";inherits: false;}@property --tw-backdrop-invert{syntax: "*";inherits: false;}@property --tw-backdrop-opacity{syntax: "*";inherits: false;}@property --tw-backdrop-saturate{syntax: "*";inherits: false;}@property --tw-backdrop-sepia{syntax: "*";inherits: false;}@property --tw-duration{syntax: "*";inherits: false;}@property --tw-scale-x{syntax: "*";inherits: false;initial-value: 1;}@property --tw-scale-y{syntax: "*";inherits: false;initial-value: 1;}@property --tw-scale-z{syntax: "*";inherits: false;initial-value: 1;}@property --tw-outline-style{syntax: "*";inherits: false;initial-value: solid;}@layer properties{@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))){*,::before,::after,::backdrop{--tw-translate-x: 0;--tw-translate-y: 0;--tw-translate-z: 0;--tw-space-y-reverse: 0;--tw-divide-y-reverse: 0;--tw-border-style: solid;--tw-gradient-position: initial;--tw-gradient-from: #0000;--tw-gradient-via: #0000;--tw-gradient-to: #0000;--tw-gradient-stops: initial;--tw-gradient-via-stops: initial;--tw-gradient-from-position: 0%;--tw-gradient-via-position: 50%;--tw-gradient-to-position: 100%;--tw-leading: initial;--tw-font-weight: initial;--tw-tracking: initial;--tw-ordinal: initial;--tw-slashed-zero: initial;--tw-numeric-figure: initial;--tw-numeric-spacing: initial;--tw-numeric-fraction: initial;--tw-shadow: 0 0 #0000;--tw-shadow-color: initial;--tw-shadow-alpha: 100%;--tw-inset-shadow: 0 0 #0000;--tw-inset-shadow-color: initial;--tw-inset-shadow-alpha: 100%;--tw-ring-color: initial;--tw-ring-shadow: 0 0 #0000;--tw-inset-ring-color: initial;--tw-inset-ring-shadow: 0 0 #0000;--tw-ring-inset: initial;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-offset-shadow: 0 0 #0000;--tw-backdrop-blur: initial;--tw-backdrop-brightness: initial;--tw-backdrop-contrast: initial;--tw-backdrop-grayscale: initial;--tw-backdrop-hue-rotate: initial;--tw-backdrop-invert: initial;--tw-backdrop-opacity: initial;--tw-backdrop-saturate: initial;--tw-backdrop-sepia: initial;--tw-duration: initial;--tw-scale-x: 1;--tw-scale-y: 1;--tw-scale-z: 1;--tw-outline-style: solid;}}}</style>
 </head>
+<body class="bg-cream font-sans text-ink antialiased">
 
-<body>
-
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-ink" href="#main">Skip to main content</a>
 
 {% if alert %}
-<div class="alert-banner" role="status">{{ alert }}</div>
+<div class="bg-gold px-4 py-2.5 text-center text-sm font-bold text-ink" role="status">{{ alert }}</div>
 {% endif %}
 
-<header class="site-header">
-  <div class="container header-inner">
+<header class="sticky top-0 z-[100] border-b border-brand/10 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex min-h-[76px] w-[min(1200px,100%-2.5rem)] items-center gap-6">
 
-    <a class="brand" href="#top" aria-label="Soroti District Production Department home">
-      <img src="{% static 'core/letterhead_arms.png' %}"
-           alt="Soroti District Local Government emblem">
-
-      <span>
-        <span class="brand-name">Soroti District Production Department</span>
-        <span class="brand-subtitle">Soroti District Local Government</span>
+    <a class="mr-auto flex min-w-0 items-center gap-3" href="#top" aria-label="Soroti District Production Department home">
+      <img class="size-12 flex-none object-contain" src="{% static 'core/letterhead_arms.png' %}" alt="Soroti District Local Government emblem">
+      <span class="min-w-0">
+        <span class="block font-display text-[15px] font-extrabold leading-tight text-brand">Soroti District Production Department</span>
+        <span class="mt-0.5 block text-xs text-muted">Soroti District Local Government</span>
       </span>
     </a>
 
-    <button class="menu-toggle"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="main-navigation">
-      <svg viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
+    <button class="menu-toggle grid size-11 place-items-center rounded-xl border border-line bg-white text-brand min-[1021px]:hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
 
-    <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+    <nav class="nav-links hidden items-center gap-0.5 whitespace-nowrap text-[14px] font-bold text-[#1c353d] max-[1020px]:absolute max-[1020px]:inset-x-0 max-[1020px]:top-full max-[1020px]:flex-col max-[1020px]:items-stretch max-[1020px]:gap-0 max-[1020px]:border-b max-[1020px]:border-line max-[1020px]:bg-white max-[1020px]:p-3 max-[1020px]:shadow-xl min-[1021px]:flex [&.open]:flex [&_a:not(.login)]:rounded-full [&_a:not(.login)]:px-3 [&_a:not(.login)]:py-2.5 [&_a:not(.login):hover]:bg-mist [&_a:focus-visible]:outline-3 [&_a:focus-visible]:outline-gold" id="main-navigation" aria-label="Main navigation">
       <a href="#sectors">Our sectors</a>
-
-      {% if stats %}
-        <a href="#performance">Our performance</a>
-      {% endif %}
-
+      {% if stats %}<a href="#performance">Our performance</a>{% endif %}
       <a href="#services">Public services</a>
       <a href="#report">Report a problem</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-
-      <a class="nav-login" href="{% url 'login' %}">
-        Staff sign in <span aria-hidden="true">↗</span>
-      </a>
+      <a class="login ml-2 rounded-full bg-brand px-5 py-2.5 text-white hover:bg-brand-light max-[1020px]:mt-2 max-[1020px]:text-center" href="{% url 'login' %}">Staff sign in <span aria-hidden="true">↗</span></a>
     </nav>
 
   </div>
@@ -1552,139 +70,60 @@
 <main id="main">
 
   <!-- HERO -->
+  <section class="relative isolate flex min-h-[min(88vh,780px)] items-center overflow-hidden bg-brand text-white" id="top" aria-labelledby="hero-title">
+    <!-- IMAGE NOTE: core/Images/soroti-hero.jpg is an illustration. Replace with a real Soroti photograph
+         (landscape, at least 1920 x 1100 px) and keep the "Images are illustrative" footer note until all images are real. -->
+    <img class="absolute inset-0 -z-20 size-full object-cover object-[center_45%]" src="{% static 'core/Images/soroti-hero.jpg' %}" alt="" fetchpriority="high" onerror="this.style.display='none'">
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,35,43,.94)_0%,rgba(5,35,43,.78)_45%,rgba(5,35,43,.25)_100%),linear-gradient(0deg,rgba(5,35,43,.5),transparent_55%)]"></div>
 
-  <section class="hero" id="top" aria-labelledby="hero-title">
-
-    <!--
-      IMAGE NOTE: core/Images/soroti-hero.jpg is currently an AI-generated
-      illustration, not a verified photograph of Soroti.
-      Replace it with a real Soroti photograph when one is available
-      (landscape, at least 1920 x 1100 px). Obtain permission from the
-      photographer and any people pictured. Keep the "Images are illustrative"
-      note in the footer until ALL images are real photographs.
-    -->
-
-    <img class="hero-photo"
-         src="{% static 'core/Images/soroti-hero.jpg' %}"
-         alt=""
-         fetchpriority="high"
-         onerror="this.style.display='none'">
-
-    <div class="hero-content">
-
-      <div class="hero-kicker">
-        Soroti District Local Government
-      </div>
-
-      <h1 id="hero-title">
-        Growing a stronger
-        <span>Soroti, together.</span>
-      </h1>
-
-      <p class="hero-description">
-        Supporting farmers, fishers, livestock keepers and
-        traders with practical advice, better opportunities
-        and services that strengthen livelihoods across our district.
+    <div class="mx-auto w-full max-w-[1200px] px-5 pb-40 pt-20 sm:pt-24 lg:pb-48">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white/90">
+        <span class="size-2 rounded-full bg-gold"></span> Soroti District Local Government
       </p>
-
-      <div class="hero-actions">
-        <a class="button button-primary" href="#sectors">
-          Explore our services
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="button button-outline" href="#contact">
-          Find help near you
-        </a>
-      </div>
-
-    </div>
-
-    <div class="hero-bottom">
-      <div class="container hero-bottom-inner">
-        <p>
-          Serving our farming communities and production enterprises.
-        </p>
-
-        <a href="#sectors">
-          Discover our six sectors
-          <span aria-hidden="true">↓</span>
-        </a>
+      <h1 class="mt-6 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[1.05] tracking-tight" id="hero-title">
+        Growing a stronger <span class="text-gold">Soroti, together.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+        Supporting farmers, fishers, livestock keepers and traders with practical advice, better opportunities and services that strengthen livelihoods across our district.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a class="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-bold text-ink shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-[#ffc340]" href="#sectors">Explore our services <span aria-hidden="true">→</span></a>
+        <a class="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-brand" href="#contact">Find help near you</a>
       </div>
     </div>
-
   </section>
 
   <!-- QUICK SERVICE LINKS -->
+  <section class="relative z-10 -mt-20" aria-label="Quick service links">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="grid overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_rgba(11,60,73,.16)] sm:grid-cols-2 lg:grid-cols-4">
 
-  <section class="quick-services" aria-label="Quick service links">
-    <div class="container">
-      <div class="quick-grid">
-
-        <a class="quick-card" href="#crops">
-          <span class="quick-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21V10"/>
-              <path d="M12 13C5 13 4 8 4 4c5 0 8 3 8 9"/>
-              <path d="M12 17c0-6 4-9 9-9 0 5-2 9-9 9"/>
-            </svg>
+        <a class="group flex items-center gap-4 border-b border-line p-6 transition hover:bg-mist lg:border-b-0 lg:border-r" href="#crops">
+          <span class="grid size-12 flex-none place-items-center rounded-2xl bg-mist text-leaf transition group-hover:bg-leaf group-hover:text-white" aria-hidden="true">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 13C5 13 4 8 4 4c5 0 8 3 8 9"/><path d="M12 17c0-6 4-9 9-9 0 5-2 9-9 9"/></svg>
           </span>
-
-          <span>
-            <strong>Crop production</strong>
-            <small>Extension and farm advice</small>
-          </span>
+          <span><strong class="block font-display text-base text-brand">Crop production</strong><small class="text-sm text-muted">Extension and farm advice</small></span>
         </a>
 
-        <a class="quick-card" href="#fisheries">
-          <span class="quick-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12c4-6 10-6 15 0-5 6-11 6-15 0Z"/>
-              <path d="m18 12 4-4v8l-4-4"/>
-              <circle cx="8" cy="11" r="1"/>
-            </svg>
+        <a class="group flex items-center gap-4 border-b border-line p-6 transition hover:bg-mist sm:border-l lg:border-b-0 lg:border-l-0 lg:border-r" href="#fisheries">
+          <span class="grid size-12 flex-none place-items-center rounded-2xl bg-mist text-leaf transition group-hover:bg-leaf group-hover:text-white" aria-hidden="true">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-6 10-6 15 0-5 6-11 6-15 0Z"/><path d="m18 12 4-4v8l-4-4"/><circle cx="8" cy="11" r="1"/></svg>
           </span>
-
-          <span>
-            <strong>Fisheries</strong>
-            <small>Fishing and aquaculture</small>
-          </span>
+          <span><strong class="block font-display text-base text-brand">Fisheries</strong><small class="text-sm text-muted">Fishing and aquaculture</small></span>
         </a>
 
-        <a class="quick-card" href="#veterinary">
-          <span class="quick-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/>
-              <path d="M12 8v7M8.5 11.5h7"/>
-            </svg>
+        <a class="group flex items-center gap-4 border-b border-line p-6 transition hover:bg-mist sm:border-b-0 sm:border-r" href="#veterinary">
+          <span class="grid size-12 flex-none place-items-center rounded-2xl bg-mist text-leaf transition group-hover:bg-leaf group-hover:text-white" aria-hidden="true">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/><path d="M12 8v7M8.5 11.5h7"/></svg>
           </span>
-
-          <span>
-            <strong>Veterinary</strong>
-            <small>Animal health and support</small>
-          </span>
+          <span><strong class="block font-display text-base text-brand">Veterinary</strong><small class="text-sm text-muted">Animal health and support</small></span>
         </a>
 
-        <a class="quick-card" href="#contact">
-          <span class="quick-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
-              <path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/>
-            </svg>
+        <a class="group flex items-center gap-4 p-6 transition hover:bg-mist" href="#contact">
+          <span class="grid size-12 flex-none place-items-center rounded-2xl bg-mist text-leaf transition group-hover:bg-leaf group-hover:text-white" aria-hidden="true">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>
           </span>
-
-          <span>
-            <strong>District support</strong>
-            <small>Contact the Production Office</small>
-          </span>
+          <span><strong class="block font-display text-base text-brand">District support</strong><small class="text-sm text-muted">Contact the Production Office</small></span>
         </a>
 
       </div>
@@ -1692,231 +131,126 @@
   </section>
 
   <!-- PRODUCTION SECTORS -->
+  <section class="py-20 lg:py-28" id="sectors" aria-labelledby="sectors-title">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
 
-  <section class="sectors" id="sectors" aria-labelledby="sectors-title">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">What we do</span>
-
-        <h2 id="sectors-title">
-          Six sectors. One shared purpose.
-        </h2>
-
-        <p>
-          Our Production Department works across agriculture,
-          natural resources and enterprise development to help
-          communities produce more, earn more and grow sustainably.
-        </p>
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wide text-leaf">What we do</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="sectors-title">Six sectors. One shared purpose.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Our Production Department works across agriculture, natural resources and enterprise development to help communities produce more, earn more and grow sustainably.</p>
       </div>
 
-      <div class="sector-grid">
+      <div class="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-        <!-- CROPS -->
-
-        <article class="sector-card" id="crops">
-          <div class="sector-photo-wrap">
-            <!-- Currently an AI illustration. Replace with a verified Soroti crop photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/crop-sector.jpg' %}"
-                 alt="Illustration: farmers working in a crop field"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">01</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Crops</h3>
-
-            <p>
-              Helping farmers improve crop production, manage
-              pests and diseases, and reduce post-harvest losses.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore crop services</summary>
-
-              <ul>
-                <li>Extension visits and farmer training</li>
-                <li>Guidance on seed and planting material</li>
-                <li>Crop pest and disease management</li>
-                <li>Harvesting, drying and storage advice</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#1d5e3a] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] lg:row-span-2 min-h-[420px] lg:min-h-0" id="crops">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/crop-sector.jpg' %}" alt="Illustration: farmers working in a crop field" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">01</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Crops</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Helping farmers improve crop production, manage pests and diseases, and reduce post-harvest losses.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore crop services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Extension visits and farmer training</li>
+                <li class="ml-5 list-disc">Guidance on seed and planting material</li>
+                <li class="ml-5 list-disc">Crop pest and disease management</li>
+                <li class="ml-5 list-disc">Harvesting, drying and storage advice</li>
               </ul>
             </details>
           </div>
         </article>
 
-        <!-- FISHERIES -->
-
-        <article class="sector-card" id="fisheries">
-          <div class="sector-photo-wrap">
-            <!-- Currently an AI illustration. Replace with a verified Soroti fisheries photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/fisheries-sector.jpg' %}"
-                 alt="Illustration: fishers at work with a catch of tilapia"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">02</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Fisheries</h3>
-
-            <p>
-              Supporting responsible fishing, fish farming
-              and the livelihoods of fishing communities.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore fisheries services</summary>
-
-              <ul>
-                <li>Boat registration and fishing licences</li>
-                <li>Landing site management</li>
-                <li>Fish farming and aquaculture advice</li>
-                <li>Guidance on fishing regulations</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#15596a] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] sm:col-span-2 lg:col-span-2" id="fisheries">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/fisheries-sector.jpg' %}" alt="Illustration: fishers at work with a catch of tilapia" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">02</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Fisheries</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Supporting responsible fishing, fish farming and the livelihoods of fishing communities.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore fisheries services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Boat registration and fishing licences</li>
+                <li class="ml-5 list-disc">Landing site management</li>
+                <li class="ml-5 list-disc">Fish farming and aquaculture advice</li>
+                <li class="ml-5 list-disc">Guidance on fishing regulations</li>
               </ul>
             </details>
           </div>
         </article>
 
-        <!-- VETERINARY -->
-
-        <article class="sector-card" id="veterinary">
-          <div class="sector-photo-wrap">
-            <!-- Currently an AI illustration. Replace with a verified Soroti veterinary photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/animal-sector.jpg' %}"
-                 alt="Illustration: cattle at a livestock kraal"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">03</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Veterinary</h3>
-
-            <p>
-              Protecting livestock health, supporting animal
-              production and promoting safe animal products.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore veterinary services</summary>
-
-              <ul>
-                <li>Animal disease reporting and surveillance</li>
-                <li>Vaccination campaigns</li>
-                <li>Livestock health and management advice</li>
-                <li>Inspection of meat and animal products</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#7a4a22] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] " id="veterinary">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/animal-sector.jpg' %}" alt="Illustration: cattle at a livestock kraal" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">03</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Veterinary</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Protecting livestock health, supporting animal production and promoting safe animal products.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore veterinary services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Animal disease reporting and surveillance</li>
+                <li class="ml-5 list-disc">Vaccination campaigns</li>
+                <li class="ml-5 list-disc">Livestock health and management advice</li>
+                <li class="ml-5 list-disc">Inspection of meat and animal products</li>
               </ul>
             </details>
           </div>
         </article>
 
-        <!-- ENTOMOLOGY -->
-
-        <article class="sector-card" id="entomology">
-          <div class="sector-photo-wrap">
-            <!-- Currently an AI illustration. Replace with a verified Soroti beekeeping/entomology photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/entomology-sector.jpg' %}"
-                 alt="Illustration: close inspection of insect pests on a crop leaf"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">04</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Entomology</h3>
-
-            <p>
-              Supporting beneficial insects, beekeeping,
-              pollination and the management of harmful pests.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore entomology services</summary>
-
-              <ul>
-                <li>Beekeeping and honey production</li>
-                <li>Control of tsetse flies and other vectors</li>
-                <li>Advice on insect pests</li>
-                <li>Training for beekeeping groups</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#4f7a1f] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] " id="entomology">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/entomology-sector.jpg' %}" alt="Illustration: close inspection of insect pests on a crop leaf" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">04</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Entomology</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Supporting beneficial insects, beekeeping, pollination and the management of harmful pests.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore entomology services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Beekeeping and honey production</li>
+                <li class="ml-5 list-disc">Control of tsetse flies and other vectors</li>
+                <li class="ml-5 list-disc">Advice on insect pests</li>
+                <li class="ml-5 list-disc">Training for beekeeping groups</li>
               </ul>
             </details>
           </div>
         </article>
 
-        <!-- COMMERCIAL -->
-
-        <article class="sector-card" id="commercial">
-          <div class="sector-photo-wrap">
-            <!-- Currently an AI illustration. Replace with a verified Soroti market photograph. -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/commercial-sector.jpg' %}"
-                 alt="Illustration: an agricultural supplies shop with customers"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">05</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Commercial</h3>
-
-            <p>
-              Helping producers build enterprises, work together,
-              access markets and improve the value of their produce.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore commercial services</summary>
-
-              <ul>
-                <li>Support to cooperatives and enterprise groups</li>
-                <li>Market information for producers</li>
-                <li>Advice on adding value to produce</li>
-                <li>Linking producers with buyers</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#8a6a12] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] sm:col-span-2 lg:col-span-2" id="commercial">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/commercial-sector.jpg' %}" alt="Illustration: an agricultural supplies shop with customers" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">05</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Commercial</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Helping producers build enterprises, work together, access markets and improve the value of their produce.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore commercial services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Support to cooperatives and enterprise groups</li>
+                <li class="ml-5 list-disc">Market information for producers</li>
+                <li class="ml-5 list-disc">Advice on adding value to produce</li>
+                <li class="ml-5 list-disc">Linking producers with buyers</li>
               </ul>
             </details>
           </div>
         </article>
 
-        <!-- PARISH DEVELOPMENT MODEL -->
-
-        <article class="sector-card" id="pdm">
-          <div class="sector-photo-wrap">
-            <!-- No image supplied yet. Add core/Images/sector-pdm.jpg (AI illustration or a verified Soroti PDM photograph). -->
-            <img class="sector-photo"
-                 src="{% static 'core/Images/sector-pdm.jpg' %}"
-                 alt="Illustration: community members at a parish meeting"
-                 loading="lazy"
-                 onerror="this.style.display='none'">
-
-            <span class="sector-number">06</span>
-          </div>
-
-          <div class="sector-body">
-            <h3>Parish Development Model</h3>
-
-            <p>
-              Supporting parish-level planning, household
-              enterprise development and sustainable incomes.
-            </p>
-
-            <details class="sector-details">
-              <summary>Explore PDM services</summary>
-
-              <ul>
-                <li>Mobilising households and groups</li>
-                <li>Supporting parish enterprises</li>
-                <li>Production and marketing training</li>
-                <li>Tracking progress across parishes</li>
+        <article class="group/card relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br from-[#2a5d7a] to-[#0b3c49] text-white shadow-sm transition duration-300 hover:shadow-[0_24px_55px_rgba(11,60,73,.25)] " id="pdm">
+          <img class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover/card:scale-105" src="{% static 'core/Images/sector-pdm.jpg' %}" alt="Illustration: community members at a parish meeting" loading="lazy" onerror="this.style.display='none'">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#05232b]/95 via-[#05232b]/55 to-transparent"></div>
+          <span class="absolute left-5 top-5 grid size-10 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">06</span>
+          <div class="p-6 pt-24">
+            <h3 class="font-display text-2xl font-extrabold">Parish Development Model</h3>
+            <p class="mt-2 max-w-lg leading-relaxed text-white/85">Supporting parish-level planning, household enterprise development and sustainable incomes.</p>
+            <details class="group mt-4 border-t border-white/25 pt-3">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-gold [&::-webkit-details-marker]:hidden">Explore PDM services <span class="text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <ul class="mt-3 space-y-2 text-[15px] text-white/90 marker:text-gold">
+                <li class="ml-5 list-disc">Mobilising households and groups</li>
+                <li class="ml-5 list-disc">Supporting parish enterprises</li>
+                <li class="ml-5 list-disc">Production and marketing training</li>
+                <li class="ml-5 list-disc">Tracking progress across parishes</li>
               </ul>
             </details>
           </div>
@@ -1927,570 +261,229 @@
   </section>
 
   <!-- PUBLIC PERFORMANCE -->
-
   {% if stats %}
-  <section class="performance" id="performance"
-           aria-labelledby="performance-title">
-
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Our performance</span>
-
-        <h2 id="performance-title">
-          Work that makes a difference.
-        </h2>
-
-        <p>
-          Our public performance figures reflect approved
-          field activities recorded by the department.
-        </p>
+  <section class="px-3 sm:px-6" id="performance" aria-labelledby="performance-title"><div class="relative mx-auto max-w-[1360px] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand to-[#0a2f3a] py-20 text-white lg:py-24">
+    <div class="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full border-[48px] border-white/5"></div>
+    <div class="relative mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wide text-gold">Our performance</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl" id="performance-title">Work that makes a difference.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-white/80">Our public performance figures reflect approved field activities recorded by the department.</p>
       </div>
-
-      <div class="performance-grid">
-
+      <div class="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
         {% for n, label in stats.rows %}
-        <div class="performance-item">
-
-          <span class="performance-value"
-                data-count="{{ n }}">
-            {{ n|floatformat:"0g" }}
-          </span>
-
-          <span class="performance-label">
-            {{ label|capfirst }}
-          </span>
-
+        <div class="bg-brand-light/60 p-8">
+          <span class="block font-display text-5xl font-extrabold tabular-nums text-gold" data-count="{{ n }}">{{ n|floatformat:"0g" }}</span>
+          <span class="mt-2 block text-[15px] font-semibold text-white/85">{{ label|capfirst }}</span>
         </div>
         {% endfor %}
-
       </div>
-
-      <p class="performance-note">
-        Financial year {{ stats.fy }}.
-        Figures are based on approved activities and update
-        as supervisors verify field records.
-      </p>
-
+      <p class="mt-6 text-sm text-white/65">Financial year {{ stats.fy }}. Figures are based on approved activities and update as supervisors verify field records.</p>
     </div>
-  </section>
+  </div></section>
   {% endif %}
 
   <!-- PUBLIC SERVICES -->
-
-  <section class="public-services" id="services"
-           aria-labelledby="services-title">
-
-    <div class="container service-layout">
-
-      <div class="service-intro">
-        <span class="eyebrow">Public services</span>
-
-        <h2 id="services-title">
-          Practical support for your livelihood.
-        </h2>
-
-        <p>
-          Whether you are starting a farm, managing livestock
-          or growing an enterprise, our extension officers
-          can help you find the right service.
-        </p>
-
-        <a class="button button-dark" href="#contact">
-          Get in touch
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+  <section class="py-20 lg:py-28" id="services" aria-labelledby="services-title">
+    <div class="mx-auto grid w-[min(1200px,100%-2.5rem)] gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="text-sm font-bold tracking-wide text-leaf">Public services</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="services-title">Practical support for your livelihood.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Whether you are starting a farm, managing livestock or growing an enterprise, our extension officers can help you find the right service.</p>
+        <a class="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-light" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
       </div>
-
-      <div class="service-list">
-
-        <article class="service-item">
-          <span class="service-number">01</span>
-          <div>
-            <h3>Agricultural extension</h3>
-            <p>
-              Get guidance on crop production, farm management,
-              planting materials, pests, diseases and post-harvest
-              handling from your local extension officer.
-            </p>
-          </div>
+      <div class="divide-y divide-line border-y border-line">
+        <article class="flex gap-6 py-7">
+          <span class="w-12 flex-none font-display text-3xl font-extrabold text-gold">01</span>
+          <div><h3 class="font-display text-xl font-extrabold text-brand">Agricultural extension</h3><p class="mt-2 leading-relaxed text-muted">Get guidance on crop production, farm management, planting materials, pests, diseases and post-harvest handling from your local extension officer.</p></div>
         </article>
-
-        <article class="service-item">
-          <span class="service-number">02</span>
-          <div>
-            <h3>Animal health and fisheries</h3>
-            <p>
-              Seek assistance with livestock health, vaccination,
-              animal disease reporting, fishing licences,
-              boat registration and aquaculture.
-            </p>
-          </div>
+        <article class="flex gap-6 py-7">
+          <span class="w-12 flex-none font-display text-3xl font-extrabold text-gold">02</span>
+          <div><h3 class="font-display text-xl font-extrabold text-brand">Animal health and fisheries</h3><p class="mt-2 leading-relaxed text-muted">Seek assistance with livestock health, vaccination, animal disease reporting, fishing licences, boat registration and aquaculture.</p></div>
         </article>
-
-        <article class="service-item">
-          <span class="service-number">03</span>
-          <div>
-            <h3>Enterprise and market support</h3>
-            <p>
-              Find guidance on cooperative formation, enterprise
-              development, value addition, market information
-              and linking producers with buyers.
-            </p>
-          </div>
+        <article class="flex gap-6 py-7">
+          <span class="w-12 flex-none font-display text-3xl font-extrabold text-gold">03</span>
+          <div><h3 class="font-display text-xl font-extrabold text-brand">Enterprise and market support</h3><p class="mt-2 leading-relaxed text-muted">Find guidance on cooperative formation, enterprise development, value addition, market information and linking producers with buyers.</p></div>
         </article>
-
-        <article class="service-item">
-          <span class="service-number">04</span>
-          <div>
-            <h3>Parish Development Model</h3>
-            <p>
-              Learn about parish enterprise opportunities,
-              household mobilisation, production training
-              and access to local PDM support structures.
-            </p>
-          </div>
+        <article class="flex gap-6 py-7">
+          <span class="w-12 flex-none font-display text-3xl font-extrabold text-gold">04</span>
+          <div><h3 class="font-display text-xl font-extrabold text-brand">Parish Development Model</h3><p class="mt-2 leading-relaxed text-muted">Learn about parish enterprise opportunities, household mobilisation, production training and access to local PDM support structures.</p></div>
         </article>
-
       </div>
     </div>
   </section>
 
   <!-- HOW TO GET HELP -->
-
-  <section class="help-section" id="contact"
-           aria-labelledby="help-title">
-
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Get help</span>
-
-        <h2 id="help-title">
-          Start with your local extension officer.
-        </h2>
-
-        <p>
-          Tell us what you grow, keep, catch or sell.
-          We will help you identify the appropriate service
-          and where to find it.
-        </p>
+  <section class="bg-mist py-20 lg:py-28" id="contact" aria-labelledby="help-title">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wide text-leaf">Get help</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="help-title">Start with your local extension officer.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Tell us what you grow, keep, catch or sell. We will help you identify the appropriate service and where to find it.</p>
       </div>
 
-      <div class="help-grid">
-
-        <article class="help-card">
-          <h3>Farmers</h3>
-          <p>
-            Ask for an extension visit, advice on planting
-            and storing crops, and help with pests and diseases.
-          </p>
-        </article>
-
-        <article class="help-card">
-          <h3>Fishers</h3>
-          <p>
-            Ask about fishing licences, boat registration,
-            fish farming and landing site management.
-          </p>
-        </article>
-
-        <article class="help-card">
-          <h3>Livestock keepers</h3>
-          <p>
-            Report sick animals, ask about vaccination
-            and get advice on livestock management.
-          </p>
-        </article>
-
-        <article class="help-card">
-          <h3>Traders and groups</h3>
-          <p>
-            Get help with cooperatives, enterprise groups,
-            market information and adding value to produce.
-          </p>
-        </article>
-
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-display text-xl font-extrabold text-brand">Farmers</h3><p class="mt-2 leading-relaxed text-muted">Ask for an extension visit, advice on planting and storing crops, and help with pests and diseases.</p></article>
+        <article class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-display text-xl font-extrabold text-brand">Fishers</h3><p class="mt-2 leading-relaxed text-muted">Ask about fishing licences, boat registration, fish farming and landing site management.</p></article>
+        <article class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-display text-xl font-extrabold text-brand">Livestock keepers</h3><p class="mt-2 leading-relaxed text-muted">Report sick animals, ask about vaccination and get advice on livestock management.</p></article>
+        <article class="rounded-2xl bg-white p-6 shadow-sm"><h3 class="font-display text-xl font-extrabold text-brand">Traders and groups</h3><p class="mt-2 leading-relaxed text-muted">Get help with cooperatives, enterprise groups, market information and adding value to produce.</p></article>
       </div>
 
-      <div class="help-contact">
-
+      <div class="mt-8 flex flex-col gap-6 rounded-3xl bg-white p-8 shadow-sm md:flex-row md:items-center md:justify-between">
         <div>
-          <h3>District Production Office</h3>
-
-          <p>
-            Soroti District Local Government headquarters,
-            Soroti, Uganda.
-          </p>
-
-          {% if phone %}
-          <p>Phone: {{ phone }}</p>
-          {% endif %}
-
-          {% if email %}
-          <p>Email: {{ email }}</p>
-          {% endif %}
+          <h3 class="font-display text-2xl font-extrabold text-brand">District Production Office</h3>
+          <p class="mt-2 text-muted">Soroti District Local Government headquarters, Soroti, Uganda.</p>
+          {% if phone %}<p class="mt-1 text-muted">Phone: {{ phone }}</p>{% endif %}
+          {% if email %}<p class="mt-1 text-muted">Email: {{ email }}</p>{% endif %}
         </div>
-
-        <div class="contact-links">
-          {% if phone %}
-          <a href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>
-          {% endif %}
-
-          {% if whatsapp %}
-          <a href="https://wa.me/{{ whatsapp }}">WhatsApp the office ↗</a>
-          {% endif %}
-
-          {% if email %}
-          <a href="mailto:{{ email }}">Email the office ↗</a>
-          {% endif %}
+        <div class="flex flex-wrap gap-3 font-bold">
+          {% if phone %}<a class="rounded-full bg-brand px-6 py-3 text-white transition hover:bg-brand-light" href="tel:{{ phone|cut:' ' }}">Call the office ↗</a>{% endif %}
+          {% if whatsapp %}<a class="rounded-full bg-[#1f8f4e] px-6 py-3 text-white transition hover:bg-[#187a41]" href="https://wa.me/{{ whatsapp }}">WhatsApp the office ↗</a>{% endif %}
+          {% if email %}<a class="rounded-full border-2 border-brand px-6 py-2.5 text-brand transition hover:bg-brand hover:text-white" href="mailto:{{ email }}">Email the office ↗</a>{% endif %}
         </div>
-
       </div>
-
     </div>
   </section>
 
   <!-- REPORT A PROBLEM + LOCAL OFFICERS -->
-
-  <section class="report-section" id="report" aria-labelledby="report-title">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Report a problem</span>
-
-        <h2 id="report-title">Something wrong? Tell us early.</h2>
-
-        <p>
-          Early reports help the department act before a problem
-          spreads. Contact the District Production Office or your
-          local extension officer.
-        </p>
+  <section class="py-20 lg:py-28" id="report" aria-labelledby="report-title">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wide text-[#a4561a]">Report a problem</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="report-title">Something wrong? Tell us early.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Early reports help the department act before a problem spreads. Contact the District Production Office or your local extension officer.</p>
       </div>
 
-      <div class="report-grid">
-
-        <article class="report-card">
-          <h3>Sick or dying animals</h3>
-          <p>
-            Report unusual sickness or deaths in cattle, goats, pigs
-            or poultry. Keep sick animals apart from the rest of the
-            herd until an officer advises you.
-          </p>
-        </article>
-
-        <article class="report-card">
-          <h3>Crop pests and diseases</h3>
-          <p>
-            Tell us about pests or disease you do not recognise,
-            especially if they are spreading across your garden
-            or to your neighbours.
-          </p>
-        </article>
-
-        <article class="report-card">
-          <h3>Fishing concerns</h3>
-          <p>
-            Report illegal fishing, unsafe landing sites or problems
-            with licences and boat registration.
-          </p>
-        </article>
-
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-line border-t-4 border-t-[#c8501e] bg-white p-7"><h3 class="font-display text-xl font-extrabold text-brand">Sick or dying animals</h3><p class="mt-3 leading-relaxed text-muted">Report unusual sickness or deaths in cattle, goats, pigs or poultry. Keep sick animals apart from the rest of the herd until an officer advises you.</p></article>
+        <article class="rounded-2xl border border-line border-t-4 border-t-gold bg-white p-7"><h3 class="font-display text-xl font-extrabold text-brand">Crop pests and diseases</h3><p class="mt-3 leading-relaxed text-muted">Tell us about pests or disease you do not recognise, especially if they are spreading across your garden or to your neighbours.</p></article>
+        <article class="rounded-2xl border border-line border-t-4 border-t-brand-light bg-white p-7"><h3 class="font-display text-xl font-extrabold text-brand">Fishing concerns</h3><p class="mt-3 leading-relaxed text-muted">Report illegal fishing, unsafe landing sites or problems with licences and boat registration.</p></article>
       </div>
 
       {% if phone or whatsapp %}
-      <div class="report-actions">
-        {% if phone %}
-        <a class="button button-dark" href="tel:{{ phone|cut:' ' }}">
-          Call the office
-        </a>
-        {% endif %}
-
-        {% if whatsapp %}
-        <a class="button button-whatsapp" href="https://wa.me/{{ whatsapp }}">
-          Message on WhatsApp
-        </a>
-        {% endif %}
+      <div class="mt-8 flex flex-wrap gap-3 font-bold">
+        {% if phone %}<a class="rounded-full bg-brand px-7 py-3.5 text-white transition hover:bg-brand-light" href="tel:{{ phone|cut:' ' }}">Call the office</a>{% endif %}
+        {% if whatsapp %}<a class="rounded-full bg-[#1f8f4e] px-7 py-3.5 text-white transition hover:bg-[#187a41]" href="https://wa.me/{{ whatsapp }}">Message on WhatsApp</a>{% endif %}
       </div>
       {% endif %}
 
       {% if contacts %}
-      <div class="officers">
-        <h3>Your local officers</h3>
-
-        <div class="officer-grid">
+      <div class="mt-14">
+        <h3 class="font-display text-2xl font-extrabold text-brand">Your local officers</h3>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {% for c in contacts %}
-          <div class="officer-card">
-            <strong>{{ c.subcounty }}</strong>
-            <span>{{ c.name }}{% if c.role %} · {{ c.role }}{% endif %}</span>
-            {% if c.phone %}
-            <a href="tel:{{ c.phone|cut:' ' }}">{{ c.phone }}</a>
-            {% endif %}
+          <div class="flex flex-col gap-1 rounded-2xl border border-line bg-white p-5">
+            <strong class="font-display text-brand">{{ c.subcounty }}</strong>
+            <span class="text-sm text-muted">{{ c.name }}{% if c.role %} · {{ c.role }}{% endif %}</span>
+            {% if c.phone %}<a class="mt-1 font-bold text-leaf hover:underline" href="tel:{{ c.phone|cut:' ' }}">{{ c.phone }}</a>{% endif %}
           </div>
           {% endfor %}
         </div>
       </div>
       {% endif %}
-
     </div>
   </section>
 
   <!-- DEPARTMENT INFORMATION -->
-
-  <section class="updates" id="updates"
-           aria-labelledby="updates-title">
-
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">From the department</span>
-
-        <h2 id="updates-title">
-          Supporting communities across Soroti.
-        </h2>
-
-        <p>
-          Discover the work of the Production Department
-          and the opportunities available to local communities.
-        </p>
+  <section class="bg-white py-20 lg:py-28" id="updates" aria-labelledby="updates-title">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold tracking-wide text-leaf">From the department</p>
+        <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="updates-title">Supporting communities across Soroti.</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Discover the work of the Production Department and the opportunities available to local communities.</p>
       </div>
 
-      <div class="updates-grid">
-
-        <article class="update-feature">
-
-          <!-- No image supplied yet. Add core/Images/department-fieldwork.jpg.
-               Use a REAL photograph of department staff when available. -->
-          <img class="update-photo"
-               src="{% static 'core/Images/department-fieldwork.jpg' %}"
-               alt="Illustration: production officers talking with farmers"
-               loading="lazy"
-               onerror="this.style.display='none'">
-
-          <div class="update-content">
-            <span class="update-label">Field services</span>
-
-            <h3>Bringing agricultural advice closer to communities.</h3>
-
-            <p>
-              The department works through extension officers
-              and local structures to support production,
-              enterprise development and improved livelihoods.
-            </p>
+      <div class="mt-12 grid gap-6 lg:grid-cols-[3fr_2fr]">
+        <article class="overflow-hidden rounded-3xl bg-brand text-white">
+          <!-- Add core/Images/department-fieldwork.jpg. Use a REAL photograph of department staff when available. -->
+          <img class="aspect-[16/8] w-full bg-brand-light object-cover" src="{% static 'core/Images/department-fieldwork.jpg' %}" alt="Illustration: production officers talking with farmers" loading="lazy" onerror="this.style.display='none'">
+          <div class="p-8">
+            <span class="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">Field services</span>
+            <h3 class="mt-4 font-display text-2xl font-extrabold leading-snug">Bringing agricultural advice closer to communities.</h3>
+            <p class="mt-3 leading-relaxed text-white/80">The department works through extension officers and local structures to support production, enterprise development and improved livelihoods.</p>
           </div>
-
         </article>
-
-        <div class="update-side">
-
-          <a class="update-link" href="#sectors">
-            <span>Explore our production sectors</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <a class="update-link" href="#services">
-            <span>Find the service you need</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <a class="update-link" href="#contact">
-            <span>Contact the Production Office</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
+        <div class="flex flex-col gap-4">
+          <a class="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-cream p-6 font-display text-lg font-extrabold text-brand transition hover:border-brand hover:bg-brand hover:text-white" href="#sectors"><span>Explore our production sectors</span><span class="transition group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+          <a class="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-cream p-6 font-display text-lg font-extrabold text-brand transition hover:border-brand hover:bg-brand hover:text-white" href="#services"><span>Find the service you need</span><span class="transition group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+          <a class="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-cream p-6 font-display text-lg font-extrabold text-brand transition hover:border-brand hover:bg-brand hover:text-white" href="#contact"><span>Contact the Production Office</span><span class="transition group-hover:translate-x-1" aria-hidden="true">↗</span></a>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
+  <section class="py-20 lg:py-28" id="faq" aria-labelledby="faq-title">
+    <div class="mx-auto w-[min(860px,100%-2.5rem)]">
+      <p class="text-sm font-bold tracking-wide text-leaf">Common questions</p>
+      <h2 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-brand sm:text-5xl" id="faq-title">Quick answers.</h2>
 
-  <section class="faq-section" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Common questions</span>
-
-        <h2 id="faq-title">Quick answers.</h2>
-      </div>
-
-      <div class="faq-list">
-
-        <details>
-          <summary>Who can use the department's services?</summary>
-          <p>
-            All farmers, fishers, livestock keepers, traders and
-            producer groups in Soroti District. Services are
-            provided through extension officers and the
-            District Production Office.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I ask for an extension visit?</summary>
-          <p>
-            Contact your local extension officer or the District
-            Production Office. Tell us what you grow, keep, catch
-            or sell, and where you are, so we can send the right officer.
-          </p>
-        </details>
-
-        <details>
-          <summary>How do I get a fishing licence or register a boat?</summary>
-          <p>
-            Contact the District Production Office. A fisheries
-            officer will explain what is required and help you
-            through the process.
-          </p>
-        </details>
-
-        <details>
-          <summary>What should I do if my animals are sick?</summary>
-          <p>
-            Report it early to your local veterinary officer or the
-            District Production Office. Keep sick animals apart from
-            healthy ones until you get advice.
-          </p>
-        </details>
-
-        <details>
-          <summary>How can my group get support?</summary>
-          <p>
-            Groups and cooperatives can ask the Commercial sector
-            for help with organisation, market information and
-            adding value to produce. Parish groups can also ask
-            about the Parish Development Model.
-          </p>
-        </details>
-
-        <details>
-          <summary>Are the images on this site real photographs?</summary>
-          <p>
-            Some images on this site are illustrations and are
-            labelled as such. We are replacing them with photographs
-            from Soroti District.
-          </p>
-        </details>
-
+      <div class="faq-list mt-10 divide-y divide-line border-y border-line">
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">Who can use the department's services? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">All farmers, fishers, livestock keepers, traders and producer groups in Soroti District. Services are provided through extension officers and the District Production Office.</p></details>
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">How do I ask for an extension visit? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">Contact your local extension officer or the District Production Office. Tell us what you grow, keep, catch or sell, and where you are, so we can send the right officer.</p></details>
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">How do I get a fishing licence or register a boat? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">Contact the District Production Office. A fisheries officer will explain what is required and help you through the process.</p></details>
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">What should I do if my animals are sick? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">Report it early to your local veterinary officer or the District Production Office. Keep sick animals apart from healthy ones until you get advice.</p></details>
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">How can my group get support? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">Groups and cooperatives can ask the Commercial sector for help with organisation, market information and adding value to produce. Parish groups can also ask about the Parish Development Model.</p></details>
+        <details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-brand [&::-webkit-details-marker]:hidden">Are the images on this site real photographs? <span class="text-2xl leading-none text-leaf transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 leading-relaxed text-muted">Some images on this site are illustrations and are labelled as such. We are replacing them with photographs from Soroti District.</p></details>
       </div>
     </div>
   </section>
 
   <!-- STAFF SYSTEM -->
-
-  <section class="staff-section" id="staff"
-           aria-labelledby="staff-title">
-
-    <div class="container">
-
-      <div class="staff-card">
-
-        <div>
-          <span class="eyebrow">For production staff</span>
-
-          <h2 id="staff-title">
-            From the field to the ministry, one connected system.
-          </h2>
-
-          <p>
-            SDLG PRODUCTION MIS helps staff record activities,
-            submit reports, review fieldwork and monitor
-            approved production activities.
-          </p>
+  <section class="pb-20 lg:pb-28" id="staff" aria-labelledby="staff-title">
+    <div class="mx-auto w-[min(1200px,100%-2.5rem)]">
+      <div class="flex flex-col gap-8 rounded-3xl bg-[linear-gradient(120deg,#0b3c49,#15596a)] p-8 text-white shadow-[0_24px_60px_rgba(11,60,73,.25)] md:flex-row md:items-center md:justify-between md:p-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold tracking-wide text-gold">For production staff</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold leading-tight sm:text-4xl" id="staff-title">From the field to the ministry, one connected system.</h2>
+          <p class="mt-3 leading-relaxed text-white/80">SDLG PRODUCTION MIS helps staff record activities, submit reports, review fieldwork and monitor approved production activities.</p>
         </div>
-
-        <a class="button button-primary" href="{% url 'login' %}">
-          Staff sign in
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-
+        <a class="inline-flex flex-none items-center justify-center gap-2 rounded-full bg-gold px-8 py-4 font-bold text-ink transition hover:-translate-y-0.5 hover:bg-[#ffc340]" href="{% url 'login' %}">Staff sign in <span aria-hidden="true">→</span></a>
       </div>
-
     </div>
   </section>
 
 </main>
 
 <!-- FOOTER -->
-
-<footer class="site-footer">
-
-  <div class="container">
-
-    <div class="footer-main">
-
-      <div class="footer-about">
-
-        <div class="footer-brand">
-          <img src="{% static 'core/letterhead_arms.png' %}"
-               alt="">
-
-          <strong>
-            Soroti District Production Department
-          </strong>
+<footer class="bg-[#071f26] text-white/80">
+  <div class="mx-auto w-[min(1200px,100%-2.5rem)] py-16">
+    <div class="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-3">
+          <img class="size-12 object-contain" src="{% static 'core/letterhead_arms.png' %}" alt="">
+          <strong class="font-display text-lg text-white">Soroti District Production Department</strong>
         </div>
-
-        <p>
-          Soroti District Local Government supports
-          agricultural production, enterprise development
-          and improved livelihoods across the district.
-        </p>
-
+        <p class="mt-4 max-w-md leading-relaxed">Soroti District Local Government supports agricultural production, enterprise development and improved livelihoods across the district.</p>
       </div>
-
-      <div class="footer-column">
-        <h3>Explore</h3>
+      <div class="flex flex-col gap-2.5 [&_a:hover]:text-gold">
+        <h3 class="mb-1 font-display font-extrabold text-white">Explore</h3>
         <a href="#sectors">Our sectors</a>
         <a href="#services">Public services</a>
         <a href="#contact">Get help</a>
         <a href="#report">Report a problem</a>
         <a href="#faq">FAQ</a>
-        {% if stats %}
-        <a href="#performance">Our performance</a>
-        {% endif %}
+        {% if stats %}<a href="#performance">Our performance</a>{% endif %}
       </div>
-
-      <div class="footer-column">
-        <h3>Contact</h3>
-
+      <div class="flex flex-col gap-2.5 [&_a:hover]:text-gold">
+        <h3 class="mb-1 font-display font-extrabold text-white">Contact</h3>
         <a href="#contact">District Production Office</a>
-
-        {% if phone %}
-        <a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>
-        {% endif %}
-
-        {% if whatsapp %}
-        <a href="https://wa.me/{{ whatsapp }}">WhatsApp</a>
-        {% endif %}
-
-        {% if email %}
-        <a href="mailto:{{ email }}">{{ email }}</a>
-        {% endif %}
-
+        {% if phone %}<a href="tel:{{ phone|cut:' ' }}">{{ phone }}</a>{% endif %}
+        {% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}">WhatsApp</a>{% endif %}
+        {% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
         <a href="{% url 'login' %}">Staff sign in</a>
       </div>
-
     </div>
-
-    <div class="footer-bottom">
-      <p>
-        &copy; {{ year }} Soroti District Local Government.
-        All rights reserved.
-      </p>
-
+    <div class="mt-12 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-sm text-white/60">
+      <p>&copy; {{ year }} Soroti District Local Government. All rights reserved.</p>
       <p>Production Department</p>
-
       <p>Images on this site are illustrative.</p>
-
       {% if updated %}<p>Last updated: {{ updated }}</p>{% endif %}
     </div>
-
   </div>
-
 </footer>
 
-<button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
+<button class="fixed bottom-6 right-6 z-50 grid size-12 translate-y-4 place-items-center rounded-full bg-gold text-xl font-bold text-ink opacity-0 shadow-lg transition [&.show]:translate-y-0 [&.show]:opacity-100" id="to-top" type="button" aria-label="Back to top">↑</button>
 
 <script>
 (function () {
@@ -2658,6 +651,5 @@
 
 })();
 </script>
-
 </body>
 </html>
